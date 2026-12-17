@@ -1,0 +1,3530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSYC2000 Final Exam Practice Quiz</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --correct-border: #16a34a;
+      --correct-bg: #f0fdf4;
+      --correct-text: #15803d;
+      --wrong-border: #dc2626;
+      --wrong-bg: #fef2f2;
+      --wrong-text: #b91c1c;
+      --border-color: #e2e8f0;
+      --selected-border: #93c5fd;
+      --selected-bg: #eff6ff;
+      --scenario-bg: #f3e8ff;
+      --scenario-text: #6b21a8;
+      --term-bg: #dbeafe;
+      --term-text: #1d4ed8;
+      --gen-bg: #dcfce7;
+      --gen-text: #166534;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --selected-bg: #1e3a8a;
+      --selected-border: #3b82f6;
+      --correct-bg: #064e3b;
+      --correct-border: #059669;
+      --correct-text: #34d399;
+      --wrong-bg: #7f1d1d;
+      --wrong-border: #dc2626;
+      --wrong-text: #fca5a5;
+      --scenario-bg: #3b0764;
+      --scenario-text: #e9d5ff;
+      --term-bg: #1e3a8a;
+      --term-text: #bfdbfe;
+      --gen-bg: #064e3b;
+      --gen-text: #6ee7b7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      padding: 12px 16px;
+    }
+
+    .header-content {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-title {
+      min-width: 0;
+    }
+
+    .header-title h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-title p {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .score-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .toggle-btn.active { background: var(--accent); border-color: var(--accent); }
+
+    /* Search Bar */
+    .search-bar-container {
+      max-width: 980px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    /* Navigation / Filter Bar */
+    .nav-bar {
+      max-width: 980px;
+      margin: 14px auto 0;
+      padding: 0 16px 4px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .filter-btn,
+    .reset-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .filter-btn:hover,
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
+    }
+
+    /* Purple Scenario Tab */
+    .filter-btn.scenario-tab-btn {
+      background: #faf5ff;
+      color: #7e22ce;
+      border-color: #a855f7;
+      font-weight: 700;
+    }
+
+    .filter-btn.scenario-tab-btn:hover {
+      border-color: #7e22ce;
+      color: #6b21a8;
+    }
+
+    .filter-btn.scenario-tab-btn.active {
+      background: #7e22ce !important;
+      color: #ffffff !important;
+      border-color: #7e22ce !important;
+    }
+
+    /* Blue Direct Term Tab */
+    .filter-btn.term-tab-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #3b82f6;
+      font-weight: 700;
+    }
+
+    .filter-btn.term-tab-btn:hover {
+      border-color: #1d4ed8;
+      color: #1e3a8a;
+    }
+
+    .filter-btn.term-tab-btn.active {
+      background: #1d4ed8 !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+    }
+
+    /* Green Generated Questions Tab */
+    .filter-btn.generated-tab-btn {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #22c55e;
+    }
+
+    .filter-btn.generated-tab-btn:hover {
+      border-color: #15803d;
+      color: #166534;
+    }
+
+    .filter-btn.generated-tab-btn.active {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #16a34a !important;
+    }
+
+    /* Generator Bar */
+    .generator-bar {
+      max-width: 820px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .generator-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .generator-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .generator-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .generator-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .generator-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gen-select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .gen-btn {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .gen-btn:hover { opacity: 0.92; }
+    .gen-btn:active { transform: scale(0.98); }
+
+    .gen-clear-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gen-clear-btn:hover {
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    /* Dark Mode Adjustments */
+    body.dark-mode .filter-btn,
+    body.dark-mode .reset-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+    }
+    body.dark-mode .filter-btn.scenario-tab-btn {
+      background: #2e1065;
+      color: #d8b4fe;
+      border-color: #a855f7;
+    }
+    body.dark-mode .filter-btn.scenario-tab-btn:hover {
+      border-color: #c084fc;
+      color: #f3e8ff;
+    }
+    body.dark-mode .filter-btn.term-tab-btn {
+      background: #172554;
+      color: #93c5fd;
+      border-color: #3b82f6;
+    }
+    body.dark-mode .filter-btn.term-tab-btn:hover {
+      border-color: #60a5fa;
+      color: #dbeafe;
+    }
+    body.dark-mode .filter-btn.generated-tab-btn {
+      background: #052e16;
+      color: #86efac;
+      border-color: #22c55e;
+    }
+    body.dark-mode .filter-btn.generated-tab-btn:hover {
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+    body.dark-mode .q-cat { background: #334155; color: #cbd5e1; }
+    body.dark-mode .q-cat.scenario-tag { background: var(--scenario-bg); color: var(--scenario-text); }
+    body.dark-mode .q-cat.term-tag { background: var(--term-bg); color: var(--term-text); }
+    body.dark-mode .q-cat.gen-tag { background: var(--gen-bg); color: var(--gen-text); }
+    body.dark-mode .opt-btn { background: var(--card-bg); }
+    body.dark-mode .opt-btn:hover:not(:disabled) { background: #334155; border-color: #475569; }
+    body.dark-mode .opt-btn:active:not(:disabled) { background: #0f172a; }
+    body.dark-mode .opt-btn.selected { color: #93c5fd; }
+    body.dark-mode .modal-content h2 { color: #f8fafc !important; }
+    body.dark-mode .modal-input { background: #0f172a; color: #f8fafc; }
+
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      position: relative;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .q-cat {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .q-cat.scenario-tag {
+      background: var(--scenario-bg);
+      color: var(--scenario-text);
+    }
+
+    .q-cat.term-tag {
+      background: var(--term-bg);
+      color: var(--term-text);
+    }
+
+    .q-cat.gen-tag {
+      background: var(--gen-bg);
+      color: var(--gen-text);
+    }
+
+    .flag-btn {
+      cursor: pointer;
+      font-size: 1.1rem;
+      opacity: 0.3;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .flag-btn:hover { opacity: 0.7; }
+    .flag-btn.flagged {
+      opacity: 1;
+      filter: drop-shadow(0 0 2px #eab308);
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Options */
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .opt-btn:active:not(:disabled) { background-color: #f1f5f9; }
+
+    .opt-prefix {
+      font-weight: 700;
+      margin-right: 8px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--selected-border);
+      background: var(--selected-bg);
+      color: #1d4ed8;
+    }
+
+    .q-card.answered .opt-btn {
+      cursor: default;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .q-card.answered .opt-btn.user-correct,
+    .q-card.answered .opt-btn.reveal-correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      opacity: 1 !important;
+      font-weight: 600;
+    }
+
+    .q-card.answered .opt-btn.user-wrong {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+      opacity: 1 !important;
+      font-weight: 600;
+    }
+
+    /* Submit Button */
+    .submit-q-btn {
+      margin-top: 14px;
+      padding: 9px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .submit-q-btn:hover:not(:disabled) { opacity: 0.92; }
+    .submit-q-btn:active:not(:disabled) { transform: scale(0.98); }
+    .submit-q-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Feedback Box */
+    .feedback-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .feedback-box.correct { background-color: var(--correct-bg); border-left: 4px solid var(--correct-border); color: var(--correct-text); }
+    .feedback-box.incorrect { background-color: var(--wrong-bg); border-left: 4px solid var(--wrong-border); color: var(--wrong-text); }
+    .feedback-title { font-weight: 700; margin-bottom: 4px; }
+    .explanation { margin-top: 4px; color: inherit; }
+
+    /* Confidence Ratings */
+    .conf-btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .conf-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .conf-btn:hover { background: var(--border-color); }
+
+    /* Flashcards */
+    .flashcard-container {
+      perspective: 1000px;
+      width: 100%;
+      min-height: 410px;
+      margin-bottom: 16px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      min-height: 410px;
+    }
+
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+
+    .flashcard-front,
+    .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .flashcard-front { align-items: center; justify-content: center; }
+    .flashcard-back { transform: rotateY(180deg); align-items: center; justify-content: flex-start; }
+
+    .fc-btn-group {
+      display: flex;
+      gap: 16px;
+      margin-top: auto;
+      width: 100%;
+      justify-content: center;
+      padding-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-weight: bold;
+      color: #ffffff;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Carousel Controls */
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .carousel-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .carousel-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .carousel-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .carousel-tracker { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+
+    /* Exam Mode Bar */
+    .exam-grade-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      display: none;
+    }
+
+    .exam-grade-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .keyboard-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 24px;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 92%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-close {
+      float: right;
+      cursor: pointer;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .modal-close:hover { color: var(--wrong-text); }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .modal-btn-secondary {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 10px 12px; }
+      .header-title h1 { font-size: 1rem; }
+      .header-title p { font-size: 0.7rem; }
+      .score-badge, .toggle-btn, .timer-display { padding: 5px 10px; font-size: 0.75rem; }
+      .nav-bar { padding: 0 12px 4px; margin-top: 12px; }
+      .generator-bar { padding: 0 12px; }
+      main { margin-top: 12px; padding: 0 12px; }
+      .q-card { padding: 16px; }
+      .q-text { font-size: 0.95rem; }
+      .opt-btn { font-size: 0.9rem; padding: 11px 12px; }
+      .flashcard-container, .flashcard-inner { min-height: 460px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="header-content">
+      <div class="header-title">
+        <h1>PSYC2000 Final Exam Practice Quiz</h1>
+        <p id="header-subtitle">Loading questions...</p>
+      </div>
+      <div class="header-controls">
+        <button id="themeToggleBtn" class="toggle-btn" type="button" onclick="toggleTheme()">☀️ Light</button>
+        <button id="layoutToggleBtn" class="toggle-btn" type="button" onclick="toggleLayout()">📜 List</button>
+        <button id="modeToggleBtn" class="toggle-btn" type="button" onclick="toggleExamMode()">📖 Study</button>
+        <button id="flashcardToggleBtn" class="toggle-btn" type="button" onclick="toggleFlashcardMode()">📇 Flashcards</button>
+        <button id="timerToggleBtn" class="toggle-btn" type="button" onclick="toggleTimer()">⏱️ Timer</button>
+        <button class="toggle-btn" type="button" onclick="openAnalytics()">📊 Analytics</button>
+        <div id="timerDisplay" class="timer-display" style="display:none;">00:00</div>
+        <div class="score-badge" id="score-counter">Grade: 0%</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Keyword Search Bar -->
+  <div class="search-bar-container">
+    <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search keywords (e.g., Bowlby, goodness of fit, moratorium, Big Five, authoritative, SST, hospice, Kübler-Ross)..." oninput="handleSearch()">
+  </div>
+
+  <!-- Chapter Filter Navigation Bar -->
+  <div class="nav-bar" id="navTabs"></div>
+
+  <!-- Dynamic Question Generator Bar (Single-Choice MCQs Only — No SATA) -->
+  <div class="generator-bar" id="generatorBar">
+    <div class="generator-card">
+      <div class="generator-info">
+        <span class="generator-title" id="genTitle">✨ Question Generator — All Chapters (Single-Choice MCQ)</span>
+        <span class="generator-sub" id="genSub">Generate fresh scenario, direct-term, and contrast MCQs (no SATA questions).</span>
+      </div>
+      <div class="generator-actions">
+        <select id="genCountSelect" class="gen-select" aria-label="Number of questions to generate">
+          <option value="1">+1 Question</option>
+          <option value="3">+3 Questions</option>
+          <option value="5" selected>+5 Questions</option>
+          <option value="10">+10 Questions</option>
+        </select>
+        <button type="button" class="gen-btn" id="generateBtn" onclick="handleGenerateQuestions()">✨ Generate New Questions</button>
+        <button type="button" class="gen-clear-btn" id="clearGenBtn" onclick="promptClearGenerated()" style="display:none;">Clear Generated (0)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Questions Feed -->
+  <main id="questionsContainer"></main>
+
+  <!-- Sticky Bottom Bar for Exam Mode -->
+  <div class="exam-grade-bar" id="examGradeBar">
+    <button class="exam-grade-btn" type="button" onclick="promptGradeExam()">Grade My Exam Now</button>
+  </div>
+
+  <!-- Analytics Modal -->
+  <div id="analyticsModal" class="modal-overlay">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeAnalytics()">&times;</span>
+      <h2 style="margin-bottom: 10px; color: var(--primary);">📊 Performance Analytics</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Track your accuracy and completion across Chapters 10, 11, 14, and 16.</p>
+      <div id="analyticsBody"></div>
+    </div>
+  </div>
+
+  <!-- Custom Quiz Builder Modal -->
+  <div id="customQuizModal" class="modal-overlay">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeCustomQuiz()">&times;</span>
+      <h2 style="margin-bottom: 16px; color: var(--primary);">🛠️ Custom Quiz Builder</h2>
+      <label style="font-weight: 600;">Number of Questions:
+        <input type="number" id="cqCount" class="modal-input" value="25" min="1" max="150" style="width: 75px; padding: 5px; margin-left: 8px; border-radius: 6px; border: 1px solid var(--border-color);">
+      </label>
+      <br><br>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <label style="font-weight: 600;">Include Chapters:</label>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="conf-btn" onclick="setAllCustomUnits(true)">Select All</button>
+          <button type="button" class="conf-btn" onclick="setAllCustomUnits(false)">Clear</button>
+        </div>
+      </div>
+      <div id="cqUnitsContainer" style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 220px; overflow-y: auto; padding-right: 6px;"></div>
+      <br>
+      <label style="font-weight: 600;">Question Style:</label>
+      <select id="cqStyle" class="modal-input" style="width: 100%; padding: 8px; margin-top: 8px; margin-bottom: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+        <option value="all">Both Scenarios &amp; Direct Terms</option>
+        <option value="scenario">Scenario Questions Only</option>
+        <option value="term">Direct Term Questions Only</option>
+      </select>
+      <label style="font-weight: 600;">Question Status:</label>
+      <select id="cqStatus" class="modal-input" style="width: 100%; padding: 8px; margin-top: 8px; border-radius: 6px; border: 1px solid var(--border-color);">
+        <option value="all">All Questions</option>
+        <option value="unanswered">Unanswered Only</option>
+        <option value="incorrect">Incorrect Only</option>
+        <option value="flagged">Flagged Only</option>
+      </select>
+      <button class="submit-q-btn" type="button" style="width: 100%; margin-top: 16px;" onclick="generateCustomQuiz()">Start Custom Quiz</button>
+    </div>
+  </div>
+
+  <!-- Reusable Dialog Modal (replaces browser alert/confirm) -->
+  <div id="dialogModal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 420px;">
+      <h2 id="dialogTitle" style="margin-bottom: 10px; font-size: 1.1rem; color: var(--primary);">Notice</h2>
+      <p id="dialogMessage" style="font-size: 0.92rem; color: var(--text-main); line-height: 1.5;"></p>
+      <div class="modal-actions" id="dialogActions"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CHAPTER DEFINITIONS (PSYC2000 Final Exam Review Notes)
+    // =========================================================================
+    const sections = [
+      { id: 10, label: "Ch 10: Emotional Dev" },
+      { id: 11, label: "Ch 11: Self & Personality" },
+      { id: 14, label: "Ch 14: Family & Peers" },
+      { id: 16, label: "Ch 16: Death & Dying" }
+    ];
+
+    // =========================================================================
+    // QUESTION BANK (Strictly Single-Choice MCQs — Zero SATA Questions)
+    // Covers ALL terms, milestones, theories & important sections from the doc
+    // =========================================================================
+    const questionBank = [
+
+      // -----------------------------------------------------------------------
+      // CHAPTER 10: EMOTIONAL DEVELOPMENT (Scenario + Direct Term Questions)
+      // -----------------------------------------------------------------------
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "Between what ages does the social smile typically emerge in infants?",
+        options: [
+          { text: "6 to 10 weeks (1.4–2.3 months)", correct: true },
+          { text: "Birth to 2 weeks", correct: false },
+          { text: "6 to 10 months", correct: false },
+          { text: "15 to 18 months", correct: false }
+        ],
+        explanation: "The social smile emerges between 6 and 10 weeks (1.4–2.3 months), coinciding with early social engagement."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "Empathy, pride, embarrassment, shame, and guilt are classified as ________ and typically do not emerge until about ________.",
+        options: [
+          { text: "self-conscious emotions; 15 to 18 months (1.25–1.5 years)", correct: true },
+          { text: "basic (primary) emotions; 2 to 4 months", correct: false },
+          { text: "emotional display rules; 6 to 10 months", correct: false },
+          { text: "temperamental emotions; 6 to 10 weeks", correct: false }
+        ],
+        explanation: "Self-conscious emotions require cognitive development and self-awareness, emerging around 15–18 months (1.25–1.5 years)."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Eight-month-old Leo sees a noisy robotic vacuum roll into the living room for the first time. Before deciding whether to cry or crawl toward it, he turns to look at his father's face. Seeing his father smile and nod calmly, Leo relaxes and watches the vacuum. What developmental behavior is Leo demonstrating?",
+        options: [
+          { text: "Social referencing", correct: true },
+          { text: "Emotional display rules", correct: false },
+          { text: "Indiscriminate social responsiveness", correct: false },
+          { text: "Goodness of fit", correct: false }
+        ],
+        explanation: "Social referencing (emerging around 6–10 months) is looking at others' emotional expressions to find clues for how to interpret unfamiliar or ambiguous events."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Three-month-old Maya smiles broadly when her mother speaks in a cheerful tone, frowns when her brother makes an angry face, and widens her eyes at a surprised expression. Which milestone does this illustrate?",
+        options: [
+          { text: "Distinguishing emotional expressions (2–4 months)", correct: true },
+          { text: "Understanding mixed or conflicting emotions", correct: false },
+          { text: "Self-conscious emotional awareness", correct: false },
+          { text: "Reciprocal attachment relationships", correct: false }
+        ],
+        explanation: "Between 2 and 4 months, infants can distinguish emotional expressions including happiness versus anger, surprise, and sadness."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Ten-month-old Noah used to let anyone hold him, but now he bursts into tears and clings tightly to his mother whenever an unfamiliar relative approaches. His pediatrician reassures his parents that this reaction peaks around 15 months and then declines. What is Noah experiencing?",
+        options: [
+          { text: "Stranger wariness (stranger anxiety)", correct: true },
+          { text: "Insecure-disorganized attachment", correct: false },
+          { text: "Difficult temperament", correct: false },
+          { text: "Identity foreclosure", correct: false }
+        ],
+        explanation: "Stranger wariness (stranger anxiety) typically emerges around 6 months, increases until about 15 months (1 year, 3 months), and then begins to decrease."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "When 8-year-old Sofia's best friend moves to another city, Sofia tells her mom, 'I'm really sad she's leaving, but I'm also excited that she gets a big backyard and we can video chat.' Sofia is demonstrating:",
+        options: [
+          { text: "Understanding of mixed or conflicting emotions", correct: true },
+          { text: "Social referencing", correct: false },
+          { text: "Indiscriminate sociability", correct: false },
+          { text: "Primary basic emotions only", correct: false }
+        ],
+        explanation: "Around middle childhood (~7–8 years), children begin to understand that people can experience mixed or conflicting emotions at the same time."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "When 4-year-old Ethan is frightened by a thunderstorm, he runs under his bed and covers his ears. By age 8, instead of hiding, he reminds himself that thunder cannot hurt him indoors and reads his favorite comic book to distract himself. This shift reflects the middle-childhood move toward:",
+        options: [
+          { text: "Psychological/cognitive emotion regulation strategies (redirecting attention or reframing)", correct: true },
+          { text: "Purely behavioral escape responses", correct: false },
+          { text: "Cultural display rules", correct: false },
+          { text: "Indiscriminate social responsiveness", correct: false }
+        ],
+        explanation: "Around 7–8 years, children shift from relying solely on behavioral responses (like fleeing) to using psychological/cognitive strategies such as redirecting attention or reframing a problem."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Seven-year-old Liam opens a birthday gift from his aunt and finds plain socks instead of the video game he wanted. Even though he feels disappointed, he produces a convincing smile and says, 'Thank you so much!' How does his ability compare to a 3-year-old's?",
+        options: [
+          { text: "By age 6–7, children have much better control over facial expressions to follow emotional display rules, whereas 3–4-year-olds have only limited control.", correct: true },
+          { text: "Children cannot produce any strategic smiles until adolescence.", correct: false },
+          { text: "Three-year-olds and 7-year-olds have identical control over emotional display rules.", correct: false },
+          { text: "Fake smiling only emerges after age 12 when formal operations begin.", correct: false }
+        ],
+        explanation: "Children can produce strategic smiles around 3–4 years with limited control, but by middle childhood (~6–7 years) they show much better facial control to comply with social/cultural display rules."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "What are cultural display rules?",
+        options: [
+          { text: "Culturally specific standards guiding when, where, and how it is appropriate to express emotions", correct: true },
+          { text: "Universal biological reflexes present in all newborns at birth", correct: false },
+          { text: "Research guidelines for scoring Ainsworth's Strange Situation", correct: false },
+          { text: "Parental rules that forbid pretend play in early childhood", correct: false }
+        ],
+        explanation: "Cultural display rules specify which emotional expressions are socially acceptable or expected in particular cultural contexts."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "During preschool, Maya and her classmates spend 30 minutes pretending to run an emergency veterinary clinic, taking turns being the anxious pet owner and the calm veterinarian. According to your review notes, how does this pretend play support emotional development?",
+        options: [
+          { text: "It fosters perspective-taking and the development of self-control.", correct: true },
+          { text: "It eliminates stranger wariness before 6 months of age.", correct: false },
+          { text: "It prevents the emergence of self-conscious emotions.", correct: false },
+          { text: "It replaces the need for primary caregiver attachment.", correct: false }
+        ],
+        explanation: "Pretend play plays an important role in developing perspective-taking (understanding others' viewpoints/emotions) and self-control."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Despite growing up in a neighborhood with high poverty and chronic family stress, 12-year-old Marcus thrives academically and maintains healthy friendships because he has a warm, supportive grandmother and an encouraging soccer coach. In developmental psychology, Marcus's positive adaptation illustrates ________, supported by ________.",
+        options: [
+          { text: "resilience; protective factors", correct: true },
+          { text: "hardiness; daily hassles", correct: false },
+          { text: "goodness of fit; risk factors", correct: false },
+          { text: "emotional competence; stranger wariness", correct: false }
+        ],
+        explanation: "Resilience is the capacity to adapt positively despite adversity/risk factors, fostered by protective factors such as supportive relationships."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "In emotional development and stress research, what is the Experience Sampling Method (ESM)?",
+        options: [
+          { text: "A research technique that captures people's thoughts, emotions, and behaviors in real time during everyday life ('a window into people's days')", correct: true },
+          { text: "A laboratory procedure observing how infants react to brief caregiver separations", correct: false },
+          { text: "A longitudinal survey measuring Big Five traits every 10 years", correct: false },
+          { text: "A clinical interview used to assess late-life review and ego integrity", correct: false }
+        ],
+        explanation: "The experience sampling method studies thoughts, emotions, and behaviors in real time as they occur in daily life, providing 'a window into people's days.'"
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "What is 'hardiness' in the context of coping with stress and daily hassles?",
+        options: [
+          { text: "A higher sense of personal control and self-efficacy (belief in one's ability to successfully perform a task)", correct: true },
+          { text: "Complete suppression of negative emotions during childhood", correct: false },
+          { text: "A genetically fixed difficult temperament that resists environmental change", correct: false },
+          { text: "The refusal to seek social support from caregivers or peers", correct: false }
+        ],
+        explanation: "Hardiness involves a stronger sense of control and self-efficacy—believing in one's ability to successfully handle challenges and tasks."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "A parent complains that her 16-year-old son's mood shifts frequently throughout the day, insisting that 'teenagers are just biologically incapable of stable moods.' Based on research in Chapter 10, what is the most accurate response?",
+        options: [
+          { text: "Adolescents' moods are not inherently less stable than adults'; shifts are influenced by psychological/situational factors and moving between different contexts more frequently.", correct: true },
+          { text: "Adolescents' mood swings are 100% caused by hormones throughout the entire 14–24 age span.", correct: false },
+          { text: "Adults never experience mood shifts because their prefrontal cortex eliminates daily hassles.", correct: false },
+          { text: "Adolescents only experience negative emotions until age 25.", correct: false }
+        ],
+        explanation: "While early puberty involves rapid hormone fluctuations, contrary to popular belief adolescents' moods are not inherently less stable than adults'—they are shaped by situational/psychological factors and frequent context changes."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "How do positive and negative emotions generally change across adulthood?",
+        options: [
+          { text: "Positive emotions tend to increase until about age 70–80 and then plateau, while negative emotions decrease from early into late adulthood.", correct: true },
+          { text: "Positive emotions steadily decline after age 30 while negative emotions increase sharply.", correct: false },
+          { text: "Both positive and negative emotions remain completely flat from age 20 to age 90.", correct: false },
+          { text: "Negative emotions peak at age 75 as positive emotions disappear.", correct: false }
+        ],
+        explanation: "In adulthood, positive emotions (feeling active, confident, in good spirits) tend to increase until ~70–80 years and then plateau, negative emotions decrease, and emotions are experienced in more complex ways."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "In Bowlby's attachment formation sequence, what is the correct chronological order of the four phases?",
+        options: [
+          { text: "Indiscriminate social responsiveness → Discriminating sociability → Attachments → Reciprocal relationships", correct: true },
+          { text: "Discriminating sociability → Indiscriminate social responsiveness → Reciprocal relationships → Attachments", correct: false },
+          { text: "Attachments → Indiscriminate social responsiveness → Discriminating sociability → Reciprocal relationships", correct: false },
+          { text: "Indiscriminate social responsiveness → Attachments → Discriminating sociability → Reciprocal relationships", correct: false }
+        ],
+        explanation: "Bowlby's phases: 1. Indiscriminate social responsiveness (0–2 mo) → 2. Discriminating sociability (2–7 mo) → 3. Attachments (7–24 mo) → 4. Reciprocal relationships (24–30 mo+)."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Four-month-old Ava smiles and coos much more readily for her parents and older sister than for the babysitter she just met, though she does not yet protest strongly when her parents leave the room. Which of Bowlby's attachment phases is Ava in?",
+        options: [
+          { text: "Discriminating sociability (2–7 months)", correct: true },
+          { text: "Indiscriminate social responsiveness (birth–2 months)", correct: false },
+          { text: "Attachments (7–24 months)", correct: false },
+          { text: "Reciprocal relationships (24–30 months and onward)", correct: false }
+        ],
+        explanation: "During discriminating sociability (~2–7 months), babies prefer familiar people over unfamiliar ones before forming specific, exclusive attachments at 7–24 months."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Two-and-a-half-year-old Mateo understands that his mother will return after work, negotiates for 'one more story' before she leaves, and actively initiates turn-taking games when she gets home. Which Bowlby phase does this represent?",
+        options: [
+          { text: "Reciprocal relationships (24–30 months and onward)", correct: true },
+          { text: "Indiscriminate social responsiveness", correct: false },
+          { text: "Discriminating sociability", correct: false },
+          { text: "Stranger wariness", correct: false }
+        ],
+        explanation: "From 24–30 months onward, growing cognitive and language skills allow children to form reciprocal relationships—initiating interactions and taking turns within the attachment bond."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "During Ainsworth's Strange Situation, 14-month-old Chloe explores the playroom using her father as a secure base. When he leaves, she becomes visibly upset, but as soon as he returns she greets him warmly, is quickly comforted, and resumes playing. What attachment style does Chloe show?",
+        options: [
+          { text: "Secure attachment", correct: true },
+          { text: "Insecure-avoidant attachment", correct: false },
+          { text: "Insecure-resistant attachment", correct: false },
+          { text: "Insecure-disorganized attachment", correct: false }
+        ],
+        explanation: "Securely attached infants use the caregiver as a secure base, may show distress on separation, and are readily comforted upon reunion."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "In Ainsworth's Strange Situation, 13-month-old Ben shows little distress when his mother leaves the room. When she returns, he looks away and continues playing with blocks, ignoring her attempts to pick him up. Which attachment classification fits Ben?",
+        options: [
+          { text: "Insecure-avoidant attachment", correct: true },
+          { text: "Secure attachment", correct: false },
+          { text: "Insecure-resistant attachment", correct: false },
+          { text: "Insecure-disorganized attachment", correct: false }
+        ],
+        explanation: "Insecure-avoidant infants show minimal distress upon separation and actively avoid or ignore the caregiver upon reunion."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "In the Strange Situation, 15-month-old Priya clings anxiously to her mother even before separation and becomes inconsolably distressed when her mother leaves. When her mother returns, Priya reaches to be picked up but simultaneously kicks and pushes her mother away, remaining hard to soothe. This illustrates:",
+        options: [
+          { text: "Insecure-resistant (ambivalent) attachment", correct: true },
+          { text: "Insecure-avoidant attachment", correct: false },
+          { text: "Secure attachment", correct: false },
+          { text: "Indiscriminate social responsiveness", correct: false }
+        ],
+        explanation: "Insecure-resistant infants are clingy before separation, intensely distressed when left, and show ambivalent push-pull behavior (seeking contact yet resisting comfort) at reunion."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "When his caregiver returns in the Strange Situation, 14-month-old Lucas walks toward her, suddenly freezes mid-step with a dazed expression, and then drops to the floor rocking back and forth. Which attachment pattern is Lucas displaying?",
+        options: [
+          { text: "Insecure-disorganized attachment", correct: true },
+          { text: "Insecure-avoidant attachment", correct: false },
+          { text: "Insecure-resistant attachment", correct: false },
+          { text: "Secure attachment", correct: false }
+        ],
+        explanation: "Insecure-disorganized attachment is marked by confused, contradictory, dazed, or freezing behaviors toward the caregiver—reflecting no coherent strategy for handling stress."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "What was the primary conclusion of Harry Harlow's classic studies with infant rhesus monkeys raised with wire and cloth surrogate mothers?",
+        options: [
+          { text: "Contact comfort and emotional security—not merely feeding/nourishment—are central to attachment formation.", correct: true },
+          { text: "Infants attach strictly to whichever caregiver supplies food and milk.", correct: false },
+          { text: "Monkeys raised in isolation develop identical social competence to normally reared monkeys.", correct: false },
+          { text: "Attachment only forms after language develops at 24 months.", correct: false }
+        ],
+        explanation: "Harlow's monkeys spent far more time clinging to the soft cloth mother—even when the wire mother held the bottle—proving contact comfort is vital to attachment."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Baby Oliver is naturally intense, cries easily at loud noises, and struggles with sudden schedule changes. Instead of scolding him for being 'too fussy,' his parents keep a calm, predictable daily routine and introduce new environments slowly. As a result, Oliver adjusts well. What concept does this illustrate?",
+        options: [
+          { text: "Goodness of fit", correct: true },
+          { text: "Social referencing", correct: false },
+          { text: "Psychosocial moratorium", correct: false },
+          { text: "Socioemotional selectivity", correct: false }
+        ],
+        explanation: "Goodness of fit is the compatibility between a child's temperament and the environment—especially the parent's temperament and child-rearing methods."
+      },
+      {
+        ch: 10,
+        kind: "scenario",
+        type: "mcq",
+        text: "Baby Elena has a relatively low activity level, initially pulls back from new foods and unfamiliar people, and reacts with mild fussiness at first—but after several calm exposures, she gradually warms up and enjoys them. Which temperament category best describes Elena?",
+        options: [
+          { text: "Slow-to-warm-up", correct: true },
+          { text: "Easy", correct: false },
+          { text: "Difficult", correct: false },
+          { text: "Insecure-avoidant", correct: false }
+        ],
+        explanation: "Slow-to-warm-up children show mild initial negativity/withdrawal to new experiences but adapt gradually with repeated gentle exposure."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "What does research on the stability of temperament indicate?",
+        options: [
+          { text: "Temperament shows moderate stability across time, especially at the extremes, though environmental experiences and parenting can modify its expression.", correct: true },
+          { text: "Temperament is 100% unchangeable from birth to death regardless of environment.", correct: false },
+          { text: "Temperament has zero stability and resets randomly each year.", correct: false },
+          { text: "Temperament only appears after age 18 when adult personality stabilizes.", correct: false }
+        ],
+        explanation: "Temperament has a biological basis and shows modest-to-moderate stability over time, but goodness of fit and environmental contexts can shape how it unfolds."
+      },
+      {
+        ch: 10,
+        kind: "term",
+        type: "mcq",
+        text: "How does early attachment relate to Adult Attachment models?",
+        options: [
+          { text: "Internal working models of self and others formed in early relationships tend to carry forward and shape expectations and security in adult romantic and close relationships, though they can be revised.", correct: true },
+          { text: "Adult attachment is completely unrelated to childhood attachment experiences.", correct: false },
+          { text: "Adults can only be classified as secure or disorganized, never avoidant or preoccupied.", correct: false },
+          { text: "Adult attachment is strictly measured using the Strange Situation playroom.", correct: false }
+        ],
+        explanation: "Early attachment builds internal working models that influence adult relationship patterns (secure, dismissing/avoidant, preoccupied/anxious), though later corrective experiences can shift them."
+      },
+
+      // -----------------------------------------------------------------------
+      // CHAPTER 11: SELF, IDENTITY, AND PERSONALITY (Scenario + Direct Term)
+      // -----------------------------------------------------------------------
+      {
+        ch: 11,
+        kind: "term",
+        type: "mcq",
+        text: "What is the definition of 'self-concept'?",
+        options: [
+          { text: "The set of attributes, abilities, and characteristics that a person uses to describe and define oneself", correct: true },
+          { text: "A person's overall emotional judgment of their own self-worth", correct: false },
+          { text: "The tendency to judge one's abilities in relation to classmates", correct: false },
+          { text: "A late-life evaluation of past accomplishments and regrets", correct: false }
+        ],
+        explanation: "Self-concept is the descriptive set of attributes, abilities, and traits used to define oneself (whereas self-esteem is the evaluative sense of self-worth)."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "A researcher discreetly places a dab of red lipstick on 20-month-old Zoe's nose and sets her in front of a mirror. Zoe immediately reaches up and touches her own nose rather than touching the reflection in the glass. What does passing this mirror (rouge) test demonstrate?",
+        options: [
+          { text: "Visual self-recognition and emerging self-awareness", correct: true },
+          { text: "Identity achievement", correct: false },
+          { text: "Cognitive-affective complexity", correct: false },
+          { text: "Social comparison", correct: false }
+        ],
+        explanation: "Touching one's own nose in the mirror (rouge) test demonstrates visual self-recognition and self-awareness (typically emerging around 15–18+ months)."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Three-year-old Sam describes himself by saying, 'I'm a boy, I'm three, I'm tall, and I have brown hair.' Which aspect of early self-concept is Sam illustrating?",
+        options: [
+          { text: "The categorical self", correct: true },
+          { text: "Possible selves", correct: false },
+          { text: "Life review", correct: false },
+          { text: "Psychosocial moratorium", correct: false }
+        ],
+        explanation: "The categorical self classifies oneself based on concrete, observable ways people differ, such as sex, age, and physical characteristics (short/tall)."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Four-year-old Aria insists she is 'the fastest runner in the whole world' and can 'draw better than anyone,' even though she regularly trips and scribbles outside the lines. Why do young children commonly overestimate their abilities?",
+        options: [
+          { text: "They have limited social comparison skills and often blur their desired (ideal) abilities with their actual (real) performance.", correct: true },
+          { text: "They are experiencing an unhealthy narcissistic personality disorder.", correct: false },
+          { text: "They have already reached identity foreclosure.", correct: false },
+          { text: "They score extremely high in neuroticism.", correct: false }
+        ],
+        explanation: "Young children have overly optimistic, unrealistic self-evaluations because they do not yet accurately use social comparison and tend to confuse what they wish they could do with what they actually can do."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Nineteen-year-old Devon currently struggles with procrastination (real self), dreams of becoming a compassionate pediatric nurse (ideal/possible self), and fears dropping out due to financial stress (feared possible self). To narrow the gap between his real and ideal self, what combination is most effective?",
+        options: [
+          { text: "Setting concrete goals, identifying psychological/situational barriers (like procrastination and finances), and building supportive conditions (mentors, study routines, financial aid)", correct: true },
+          { text: "Avoiding all reflection on future goals so he never feels disappointed", correct: false },
+          { text: "Waiting passively until midlife when the maturity principle automatically fixes procrastination", correct: false },
+          { text: "Letting his parents choose his career for him to avoid exploration", correct: false }
+        ],
+        explanation: "Applying possible selves involves linking who you are now (real self) to who you want to become (ideal/possible self) by addressing psychological and situational barriers and establishing supportive conditions."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "At age 78, Eleanor spends time sorting through old photo albums, writing stories about her triumphs and mistakes for her grandchildren, and coming to peace with the choices she made across her life. What late-life process is Eleanor engaging in?",
+        options: [
+          { text: "Life review", correct: true },
+          { text: "Psychosocial moratorium", correct: false },
+          { text: "Social comparison", correct: false },
+          { text: "Categorical self-labeling", correct: false }
+        ],
+        explanation: "Life review is a late-life reflective process involving evaluation of past experiences, meaning-making, and acceptance (closely tied to Erikson's Ego Integrity vs. Despair)."
+      },
+      {
+        ch: 11,
+        kind: "term",
+        type: "mcq",
+        text: "How do gender differences in self-esteem generally pattern across the lifespan?",
+        options: [
+          { text: "Similar in childhood, girls' self-esteem tends to decline in adolescence, men average slightly higher in adulthood, and levels converge in older age.", correct: true },
+          { text: "Boys have much lower self-esteem in childhood, girls surpass them in adolescence, and the gap widens in old age.", correct: false },
+          { text: "There are never any gender differences in self-esteem at any point in the lifespan.", correct: false },
+          { text: "Self-esteem peaks in early adolescence for girls and drops to its lowest point at age 60.", correct: false }
+        ],
+        explanation: "Self-esteem is similar for boys and girls in childhood, declines more for girls in adolescence, tends to be higher in men during adulthood, and converges in older adulthood."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Cross-cultural studies show that Chinese and Japanese children often outperform North American children academically, yet score LOWER on measures of self-esteem. What concept and explanation from Chapter 11 account for this?",
+        options: [
+          { text: "Social comparison—high academic competition and greater social pressure to achieve lead to harsher self-evaluations.", correct: true },
+          { text: "Identity diffusion—East Asian students do not care about academic goals.", correct: false },
+          { text: "The maturity principle—conscientiousness lowers self-worth in childhood.", correct: false },
+          { text: "Categorical self—young children lack the vocabulary to rate self-esteem.", correct: false }
+        ],
+        explanation: "Social comparison (judging oneself against others) combined with intense competition and strong social pressure to achieve helps explain lower self-esteem scores despite higher achievement."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "A 38-year-old manager acknowledges, 'I'm really strong at leading creative projects and mentoring junior staff, though I still get impatient under tight deadlines and need to work on delegating.' This nuanced, balanced self-evaluation reflects:",
+        options: [
+          { text: "Cognitive-affective complexity", correct: true },
+          { text: "Unhealthy inflated self-esteem", correct: false },
+          { text: "Identity diffusion", correct: false },
+          { text: "Role confusion", correct: false }
+        ],
+        explanation: "Cognitive-affective complexity in adulthood enables individuals to integrate both positive and negative traits into a realistic, nuanced self-evaluation."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "At age 21, Amir takes a gap year to volunteer abroad, shadows two different professions, and takes electives in economics and graphic design before deciding on a career path. Which identity status is Amir experiencing?",
+        options: [
+          { text: "Psychosocial moratorium", correct: true },
+          { text: "Identity foreclosure", correct: false },
+          { text: "Identity diffusion", correct: false },
+          { text: "Identity achievement", correct: false }
+        ],
+        explanation: "Psychosocial moratorium is an active 'time-out' period of exploring identity possibilities before making a commitment (and people can revisit moratorium at multiple ages)."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Ever since she was 10, Claire has planned to become a dentist strictly because both her parents are dentists and expect her to take over their clinic. She has never explored any other majors or questioned her parents' plan. Which identity status does Claire represent?",
+        options: [
+          { text: "Identity foreclosure", correct: true },
+          { text: "Identity achievement", correct: false },
+          { text: "Psychosocial moratorium", correct: false },
+          { text: "Identity diffusion", correct: false }
+        ],
+        explanation: "Identity foreclosure occurs when an individual commits to values or goals chosen by authority figures/others without personal exploration."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Twenty-year-old Tyler has no idea what he wants to study or believe in, isn't actively looking into any careers or values, and shrugs off conversations about his future with little motivation to figure it out. Which identity status describes Tyler?",
+        options: [
+          { text: "Identity diffusion", correct: true },
+          { text: "Psychosocial moratorium", correct: false },
+          { text: "Identity foreclosure", correct: false },
+          { text: "Identity achievement", correct: false }
+        ],
+        explanation: "Identity diffusion is characterized by neither exploration nor commitment—a state of uncertainty with little motivation for resolution."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "After trying out pre-law, volunteering at a community health clinic, and reflecting deeply on her values, 23-year-old Nadia commits wholeheartedly to pursuing public health policy because it aligns with who she is. Which identity status has Nadia reached?",
+        options: [
+          { text: "Identity achievement", correct: true },
+          { text: "Identity foreclosure", correct: false },
+          { text: "Psychosocial moratorium", correct: false },
+          { text: "Identity diffusion", correct: false }
+        ],
+        explanation: "Identity achievement is the successful resolution of exploration followed by commitment to self-chosen values and goals."
+      },
+      {
+        ch: 11,
+        kind: "term",
+        type: "mcq",
+        text: "According to the Maturity Principle of personality development (ages 18–40), which pattern of Big Five changes typically occurs in early adulthood?",
+        options: [
+          { text: "Decreases in neuroticism, increases in conscientiousness, and (to a lesser degree) increases in agreeableness", correct: true },
+          { text: "Increases in neuroticism, decreases in conscientiousness, and sharp increases in openness", correct: false },
+          { text: "Increases in extraversion and openness accompanied by decreases in agreeableness", correct: false },
+          { text: "Complete stability with zero measurable change in any Big Five trait", correct: false }
+        ],
+        explanation: "The maturity principle describes ↓ neuroticism, ↑ conscientiousness, and ↑ agreeableness (to a lesser degree) between ages 18 and 40, enhancing personal agency."
+      },
+      {
+        ch: 11,
+        kind: "term",
+        type: "mcq",
+        text: "Which two Big Five personality traits generally begin to decline around age 30 (with one declining steadily from age 30 to 90)?",
+        options: [
+          { text: "Openness to experience and extraversion", correct: true },
+          { text: "Conscientiousness and agreeableness", correct: false },
+          { text: "Neuroticism and conscientiousness", correct: false },
+          { text: "Agreeableness and neuroticism", correct: false }
+        ],
+        explanation: "Openness to experience declines from age 30 to 90, and extraversion similarly begins to decline around age 30."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "In a longitudinal study of aging adults, Group A is highly organized, disciplined, and goal-directed, whereas Group B is chronically anxious and easily distressed. Based on Big Five cognitive-aging research, which outcome is most likely?",
+        options: [
+          { text: "Group A (high conscientiousness) will show better cognitive performance and slower decline, while Group B (high neuroticism) faces poorer cognition, faster decline, and higher dementia risk.", correct: true },
+          { text: "Group B (high neuroticism) will have superior memory due to heightened alertness.", correct: false },
+          { text: "Neither conscientiousness nor neuroticism has any link to cognitive aging.", correct: false },
+          { text: "Group A will experience faster cognitive decline because routine reduces brain plasticity.", correct: false }
+        ],
+        explanation: "High conscientiousness is linked to better cognitive performance and slower decline, whereas high neuroticism is linked to poorer cognition, faster decline, and higher dementia risk."
+      },
+      {
+        ch: 11,
+        kind: "term",
+        type: "mcq",
+        text: "On average, women tend to score higher than men on self-reported measures of which two Big Five traits?",
+        options: [
+          { text: "Neuroticism and agreeableness", correct: true },
+          { text: "Openness to experience and extraversion", correct: false },
+          { text: "Conscientiousness and openness to experience", correct: false },
+          { text: "Extraversion and conscientiousness", correct: false }
+        ],
+        explanation: "Research noted in the review indicates women generally report higher neuroticism and agreeableness than men."
+      },
+      {
+        ch: 11,
+        kind: "term",
+        type: "mcq",
+        text: "What does developmental research conclude about the 'midlife crisis'?",
+        options: [
+          { text: "It is NOT an inevitable or universal part of midlife; most middle-aged adults do not experience a full-blown crisis.", correct: true },
+          { text: "Nearly 90% of adults undergo a severe midlife crisis between ages 40 and 45.", correct: false },
+          { text: "Midlife crises are biologically programmed by rising neuroticism at age 45.", correct: false },
+          { text: "Only men who are childless experience a midlife crisis.", correct: false }
+        ],
+        explanation: "Research shows a midlife crisis is NOT an inevitable part of midlife; while some people reflect on life transitions, most do not experience a crisis."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Two-year-old Liam tries to pour his own milk and put on his own shoes, but his father constantly snatches the cup and shoes away, scolding him for being messy and slow. According to Erikson's psychosocial theory, Liam is at greatest risk of developing:",
+        options: [
+          { text: "Shame and doubt (failing to resolve Autonomy vs. Shame and Doubt)", correct: true },
+          { text: "Role confusion (Identity vs. Role Confusion)", correct: false },
+          { text: "Stagnation (Generativity vs. Stagnation)", correct: false },
+          { text: "Isolation (Intimacy vs. Isolation)", correct: false }
+        ],
+        explanation: "In Autonomy vs. Shame and Doubt, overly restricting toddlers or preventing them from attempting tasks on their own increases the risk of shame and doubt."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Nine-year-old Hannah struggles with math and receives consistently harsh, discouraging feedback from both her teacher and parents. She begins saying, 'I'm just stupid; why even try?' Which Eriksonian crisis is Hannah struggling to resolve positively?",
+        options: [
+          { text: "Industry vs. Inferiority", correct: true },
+          { text: "Initiative vs. Guilt", correct: false },
+          { text: "Trust vs. Mistrust", correct: false },
+          { text: "Autonomy vs. Shame and Doubt", correct: false }
+        ],
+        explanation: "In Industry vs. Inferiority (middle childhood), children ask 'Am I capable?' Consistent failure or negative feedback from parents/teachers leads to feelings of inadequacy or inferiority."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "Five-year-old Mateo organizes a backyard obstacle course and eagerly invites his friends to try it, asking his mom if he can build a fort with blankets. When supported, he builds leadership and goal-setting skills; if criticized for taking risks, he may feel bad for expressing desires. Which Erikson stage is this?",
+        options: [
+          { text: "Initiative vs. Guilt", correct: true },
+          { text: "Industry vs. Inferiority", correct: false },
+          { text: "Trust vs. Mistrust", correct: false },
+          { text: "Identity vs. Role Confusion", correct: false }
+        ],
+        explanation: "Initiative vs. Guilt centers on 'Is it okay for me to take action?'—fostering initiative, leadership, and goal-setting versus guilt over expressing desires or taking risks."
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "At age 52, David mentors young apprentices at his carpentry shop, coaches youth basketball, and serves on his town's environmental board because he wants to leave the community better for future generations. According to Erikson, David exemplifies ________, which is linked to ________.",
+        options: [
+          { text: "generativity; life satisfaction, self-acceptance, and low rates of anxiety and depression", correct: true },
+          { text: "ego integrity; declining extraversion and social withdrawal", correct: false },
+          { text: "intimacy; identity foreclosure and high neuroticism", correct: false },
+          { text: "stagnation; midlife crisis and self-absorption", correct: false }
+        ],
+        explanation: "Generativity ('giving back' and concern for future generations) is linked to life satisfaction, self-acceptance, low anxiety/depression, and overall well-being. (Also note: men with children tend to score higher in generativity than childless men.)"
+      },
+      {
+        ch: 11,
+        kind: "scenario",
+        type: "mcq",
+        text: "At age 27, Priya has a clear sense of who she is and is focusing on whether she can build deep, committed emotional closeness with a partner without losing herself. Which Erikson stage is Priya navigating?",
+        options: [
+          { text: "Intimacy vs. Isolation", correct: true },
+          { text: "Identity vs. Role Confusion", correct: false },
+          { text: "Generativity vs. Stagnation", correct: false },
+          { text: "Ego Integrity vs. Despair", correct: false }
+        ],
+        explanation: "Intimacy vs. Isolation (young adulthood) asks 'Can I form meaningful, committed relationships?' leading to emotional closeness versus isolation."
+      },
+      {
+        ch: 11,
+        kind: "term",
+        type: "mcq",
+        text: "In Erikson's final stage, Ego Integrity vs. Despair, what is the central question and positive outcome?",
+        options: [
+          { text: "'Did my life have meaning?' → Life satisfaction, acceptance, and wisdom", correct: true },
+          { text: "'How can I contribute to the next generation?' → Productivity and mentoring", correct: false },
+          { text: "'Can I trust the world?' → Secure attachment and safety", correct: false },
+          { text: "'Who am I?' → Coherent values and future direction", correct: false }
+        ],
+        explanation: "Ego Integrity vs. Despair involves reflecting on whether one's life had meaning, yielding life satisfaction, acceptance, and wisdom (versus regret and despair)."
+      },
+
+      // -----------------------------------------------------------------------
+      // CHAPTER 14: SOCIAL RELATIONSHIPS: FAMILY AND PEERS (Scenario + Term)
+      // -----------------------------------------------------------------------
+      {
+        ch: 14,
+        kind: "term",
+        type: "mcq",
+        text: "What is 'cohabitation'?",
+        options: [
+          { text: "An arrangement in which a committed, unmarried couple lives together in the same home", correct: true },
+          { text: "A multi-generational household where midlife adults care for both children and aging parents", correct: false },
+          { text: "A legal marriage between two partners of the same sex", correct: false },
+          { text: "A parenting arrangement following divorce where children alternate homes", correct: false }
+        ],
+        explanation: "Cohabitation refers to a committed, unmarried couple living together in the same home."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "Rather than secretly reading her 15-year-old daughter's texts or forbidding all outings, Elena regularly chats warmly with her daughter over dinner about her friends, school projects, and weekend plans. Her daughter willingly shares where she is going and who she is with. This is an example of:",
+        options: [
+          { text: "Autonomy-supportive parental monitoring", correct: true },
+          { text: "Authoritarian control", correct: false },
+          { text: "Permissive parenting", correct: false },
+          { text: "Uninvolved parenting", correct: false }
+        ],
+        explanation: "Autonomy-supportive parental monitoring uses warm, conversational interest in a teen's activities and is linked to well-being and delayed risky behavior."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "Omar sets clear, consistent household expectations for his children, explains the reasoning behind rules, listens to their perspectives, and expresses abundant warmth and affection. Which parenting style does Omar use, and what outcomes are associated with it?",
+        options: [
+          { text: "Authoritative; associated with the best developmental outcomes", correct: true },
+          { text: "Authoritarian; associated with high compliance and highest self-esteem", correct: false },
+          { text: "Permissive; associated with high warmth and high structure", correct: false },
+          { text: "Uninvolved; associated with early independence", correct: false }
+        ],
+        explanation: "Authoritative parenting combines high warmth with high structure/reasonable expectations and consistently predicts the best developmental outcomes."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "A parent rarely enforces curfews or chores, gives in whenever her son complains, and acts more like a 'best friend' than an authority figure while remaining very affectionate. Which parenting style is this?",
+        options: [
+          { text: "Permissive (high warmth, low control)", correct: true },
+          { text: "Authoritarian (low warmth, high control)", correct: false },
+          { text: "Authoritative (high warmth, high structure)", correct: false },
+          { text: "Uninvolved (low warmth, low control)", correct: false }
+        ],
+        explanation: "Permissive parenting is characterized by high warmth and low control/structure."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "Mr. Vance demands strict obedience to every rule ('Because I said so!'), rarely shows affection, and uses harsh punishment without explaining his reasoning. Which parenting style does Mr. Vance demonstrate?",
+        options: [
+          { text: "Authoritarian (low warmth, high control)", correct: true },
+          { text: "Authoritative (high warmth, high structure)", correct: false },
+          { text: "Uninvolved (low warmth, low control)", correct: false },
+          { text: "Permissive (high warmth, low control)", correct: false }
+        ],
+        explanation: "Authoritarian parenting is defined by low warmth and high, rigid control."
+      },
+      {
+        ch: 14,
+        kind: "term",
+        type: "mcq",
+        text: "What does research reveal about the 'Sandwich Generation' (midlife adults caring simultaneously for dependent children and frail elderly parents)?",
+        options: [
+          { text: "The popular image skews reality—only about 15% of midlife adults simultaneously provide financial or practical support to both dependent children and aging parents.", correct: true },
+          { text: "Over 75% of midlife adults provide simultaneous financial and hands-on care to both generations.", correct: false },
+          { text: "Caring for aging parents has only psychological costs and never brings personal benefits.", correct: false },
+          { text: "The Sandwich Generation refers exclusively to grandparents raising grandchildren.", correct: false }
+        ],
+        explanation: "Although widely publicized, only about 15% of midlife adults provide simultaneous financial or practical support to both dependent children and aging parents."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "While caring for her 82-year-old mother with mobility challenges, Sonia experiences fatigue and less free time, yet she also reports feeling a deep sense of purpose, pride, and closer emotional connection with her mother. This reflects research showing that caring for aging adults involves:",
+        options: [
+          { text: "Both significant costs (stress, burden) and meaningful psychological/relational benefits", correct: true },
+          { text: "Only negative burnout with no measurable rewards", correct: false },
+          { text: "Disengagement theory in middle adulthood", correct: false },
+          { text: "Identity foreclosure", correct: false }
+        ],
+        explanation: "Caregiving for aging adults carries real emotional, physical, and financial costs, but many caregivers also experience benefits such as fulfillment, competence, and strengthened bonds."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "Thirteen-year-old Jordan starts arguing with his parents more often over everyday issues like curfew, chores, and clothing choices, even though they still share core values. Why does parent–adolescent conflict typically increase in early adolescence?",
+        options: [
+          { text: "It is a normal part of renegotiating family boundaries as the adolescent pushes for greater independence and autonomy.", correct: true },
+          { text: "It signals that the parent–child attachment bond has permanently broken down.", correct: false },
+          { text: "It occurs only in families using authoritative parenting.", correct: false },
+          { text: "It is caused exclusively by peer rejection.", correct: false }
+        ],
+        explanation: "Mild-to-moderate conflict over everyday issues increases in early adolescence as teens assert independence and families renegotiate roles and autonomy."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "At recess, two 7-year-old boys laugh as they chase each other across the grass, playfully wrestle, and take turns pinning each other without anyone getting hurt or angry. What type of play is this, and what does it support?",
+        options: [
+          { text: "Rough-and-tumble play; supports motor coordination and sensitivity to social cues", correct: true },
+          { text: "Sociodramatic play; supports learning household chores", correct: false },
+          { text: "Aggressive-rejected peer conflict; predicts conduct disorder", correct: false },
+          { text: "Parallel play; prevents emotional regulation", correct: false }
+        ],
+        explanation: "Rough-and-tumble play (playful chasing and wrestling) helps develop motor coordination and sensitivity to social cues (reading when play is fun vs. too rough)."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "During preschool free play, a group of boys pretends to be astronauts fighting off space monsters in an asteroid storm, while a nearby group of girls acts out a family planning a neighborhood picnic and helping a sick neighbor. According to Chapter 14, what type of play is this and how do themes typically differ by gender?",
+        options: [
+          { text: "Sociodramatic play; boys' themes tend to involve danger and conflict, whereas girls' themes tend to involve cooperation and orderly social relationships.", correct: true },
+          { text: "Rough-and-tumble play; boys' themes focus on cooperation while girls' focus on danger.", correct: false },
+          { text: "Associative play; there are no observed thematic differences between boys and girls.", correct: false },
+          { text: "Competitive rule-based play; both groups avoid emotional expression.", correct: false }
+        ],
+        explanation: "Sociodramatic play (make-believe roles/themes) helps children explain ideas and regulate emotions; boys' play tends to feature danger/conflict, while girls' tends to emphasize cooperation and orderly social relationships."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "In a fifth-grade classroom sociometric survey, Alex receives very few 'most liked' votes AND very few 'least liked' votes—most classmates simply don't notice or mention him, though he isn't actively disliked. Which peer status category fits Alex, and how does it differ from rejected status?",
+        options: [
+          { text: "Neglected; unlike active rejection, neglected children are overlooked rather than actively disliked and generally face lower long-term risk.", correct: true },
+          { text: "Withdrawn-rejected; neglected children are always bullied and excluded.", correct: false },
+          { text: "Aggressive-rejected; neglected children start frequent fights.", correct: false },
+          { text: "Popular; neglected children have the highest social influence.", correct: false }
+        ],
+        explanation: "Neglected peers receive few positive or negative nominations (unnoticed rather than actively disliked), making their status distinct from rejected peers and often easier to shift."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "Maya is shy, socially anxious, expects her classmates to turn her away, and is frequently excluded from group activities, though she is never hostile. Which peer status subtype best describes Maya?",
+        options: [
+          { text: "Withdrawn-rejected", correct: true },
+          { text: "Aggressive-rejected", correct: false },
+          { text: "Neglected", correct: false },
+          { text: "Popular", correct: false }
+        ],
+        explanation: "Withdrawn-rejected peers are socially anxious, expect rejection, and are often excluded (contrasting with aggressive-rejected peers who are hostile, impulsive, and conflict-prone)."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "Ten-year-old Devon frequently interrupts classmates' games, loses his temper quickly, and pushes peers when he doesn't get his way. Most classmates list him as someone they 'least like' to play with. Devon fits which peer status category?",
+        options: [
+          { text: "Aggressive-rejected", correct: true },
+          { text: "Withdrawn-rejected", correct: false },
+          { text: "Neglected", correct: false },
+          { text: "Popular", correct: false }
+        ],
+        explanation: "Aggressive-rejected children are hostile, impulsive, and prone to conflict, leading to active peer dislike."
+      },
+      {
+        ch: 14,
+        kind: "term",
+        type: "mcq",
+        text: "What do studies on cross-ethnic friendships in adolescence generally show?",
+        options: [
+          { text: "They are linked to reduced prejudice, greater social competence, higher feelings of safety, and positive psychological adjustment, though they can be somewhat less stable than same-ethnic friendships.", correct: true },
+          { text: "They consistently cause lower self-esteem and higher peer rejection.", correct: false },
+          { text: "They occur only in elementary school and disappear completely in high school.", correct: false },
+          { text: "They prevent adolescents from developing a healthy ethnic identity.", correct: false }
+        ],
+        explanation: "Cross-ethnic friendships promote lower prejudice, broader perspective-taking, social competence, and feeling safer in diverse schools."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "When Carla and Miguel disagree about household finances, they avoid personal insults, listen actively to each other's concerns, validate each other's feelings, and focus on collaborative problem-solving. Research on marital relationships shows this approach:",
+        options: [
+          { text: "Supports long-term relationship satisfaction and stability better than avoiding all conflict or using criticism/contempt.", correct: true },
+          { text: "Indicates the marriage is failing because happy couples never disagree.", correct: false },
+          { text: "Works only for cohabiting couples, not married couples.", correct: false },
+          { text: "Increases marital conflict over time.", correct: false }
+        ],
+        explanation: "Research-supported conflict management—constructive communication, mutual respect, emotional validation, and avoiding hostility/stonewalling—maintains marital satisfaction."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "At age 76, Harold politely declines invitations to large networking mixers and casual clubs, choosing instead to spend his weekends with his wife, his two closest lifelong friends, and his grandchildren. He says, 'Life is short—I want to spend it with the people who matter most.' Which theory best explains Harold's social choices?",
+        options: [
+          { text: "Socioemotional Selectivity Theory (SST)", correct: true },
+          { text: "Disengagement theory", correct: false },
+          { text: "Activity theory", correct: false },
+          { text: "Attachment theory", correct: false }
+        ],
+        explanation: "Socioemotional Selectivity Theory (SST) proposes that because older adults perceive time as limited, they intentionally prune peripheral ties to prioritize emotionally meaningful relationships."
+      },
+      {
+        ch: 14,
+        kind: "term",
+        type: "mcq",
+        text: "Which aging theory proposes that older adults and society mutually withdraw from each other as an inevitable, natural part of aging (a view largely criticized by modern research)?",
+        options: [
+          { text: "Disengagement theory", correct: true },
+          { text: "Activity theory", correct: false },
+          { text: "Continuity theory", correct: false },
+          { text: "Socioemotional Selectivity Theory", correct: false }
+        ],
+        explanation: "Disengagement theory claimed mutual withdrawal between older adults and society is normal and adaptive—whereas modern research favors Activity, Continuity, and SST models."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "After retiring as a high school principal, 68-year-old Grace joins a literacy tutoring program, takes a weekly painting class, and stays active in her neighborhood association—reporting high life satisfaction because she replaced her work role with new engaging roles. Which theory of aging does Grace's experience best support?",
+        options: [
+          { text: "Activity theory", correct: true },
+          { text: "Disengagement theory", correct: false },
+          { text: "Identity foreclosure", correct: false },
+          { text: "Widowhood effect", correct: false }
+        ],
+        explanation: "Activity theory holds that older adults achieve the highest life satisfaction when they remain socially active and replace lost roles (like work) with new meaningful activities."
+      },
+      {
+        ch: 14,
+        kind: "scenario",
+        type: "mcq",
+        text: "Throughout adulthood, Arthur was always a quiet booklover who preferred one-on-one coffee chats over big parties. In retirement, he continues that exact same lifestyle—reading daily and meeting one close friend each week—and feels deeply content. Which aging theory best explains his well-being?",
+        options: [
+          { text: "Continuity theory", correct: true },
+          { text: "Disengagement theory", correct: false },
+          { text: "Activity theory", correct: false },
+          { text: "Authoritative theory", correct: false }
+        ],
+        explanation: "Continuity theory proposes that older adults maintain well-being by preserving internal and external patterns, habits, and preferences developed earlier in life."
+      },
+
+      // -----------------------------------------------------------------------
+      // CHAPTER 16: DEATH AND DYING (Scenario + Direct Term Questions)
+      // -----------------------------------------------------------------------
+      {
+        ch: 16,
+        kind: "term",
+        type: "mcq",
+        text: "How is 'clinical death' defined?",
+        options: [
+          { text: "The moment the heart stops beating, so blood and oxygen no longer circulate throughout the body", correct: true },
+          { text: "Irreversible cessation of all brain activity including brainstem reflexes confirmed across 24 hours", correct: false },
+          { text: "Damage to the cerebral cortex while the brainstem continues regulating breathing and heart rate", correct: false },
+          { text: "The psychological acceptance of an impending terminal diagnosis", correct: false }
+        ],
+        explanation: "Clinical death is defined as the moment the heart stops beating and blood/oxygen stop circulating."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "Following a catastrophic head injury, a patient shows zero brainstem reflexes and a flat EEG. Physicians repeat the clinical exam and EEG 24 hours later to confirm the irreversible cessation of all brain activity. What standard of death is being confirmed?",
+        options: [
+          { text: "Whole brain death", correct: true },
+          { text: "Clinical death", correct: false },
+          { text: "Persistent vegetative state", correct: false },
+          { text: "Passive euthanasia", correct: false }
+        ],
+        explanation: "Whole brain death is the irreversible cessation of all brain activity, including brainstem reflexes, confirmed across time points (e.g., no reflexes, flat EEG, repeated 24 hours later)."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "After severe oxygen deprivation, a patient has intact brainstem function—allowing spontaneous breathing and sleep-wake eye-opening cycles—but extensive cerebral cortex damage leaves them with no conscious awareness or purposeful interaction. This condition is called:",
+        options: [
+          { text: "Persistent vegetative state", correct: true },
+          { text: "Whole brain death", correct: false },
+          { text: "Clinical death", correct: false },
+          { text: "Hospice syndrome", correct: false }
+        ],
+        explanation: "In a persistent vegetative state, the cerebral cortex is severely damaged (no consciousness/awareness) while the brainstem still sustains basic autonomic functions."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "In accordance with an advance directive, a hospital medical team turns off a ventilator keeping a terminally ill patient alive, allowing the patient to die naturally without further invasive life support. What is this practice called?",
+        options: [
+          { text: "Passive euthanasia", correct: true },
+          { text: "Active euthanasia", correct: false },
+          { text: "Physician-assisted suicide", correct: false },
+          { text: "Clinical resuscitation", correct: false }
+        ],
+        explanation: "Passive euthanasia involves withholding or withdrawing life-sustaining treatment (such as discontinuing ventilator support) to allow natural death."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "A terminally ill patient who is legally eligible requests to end her suffering. Her physician writes a prescription for a lethal dose of medication, and the patient chooses when to self-administer (ingest) it at home. This is an example of:",
+        options: [
+          { text: "Physician-assisted suicide", correct: true },
+          { text: "Active euthanasia", correct: false },
+          { text: "Passive euthanasia", correct: false },
+          { text: "Dying with dignity refusal", correct: false }
+        ],
+        explanation: "In physician-assisted suicide, the patient receives a prescription for life-ending medication and chooses when to ingest it themselves (whereas in active euthanasia, the clinician intentionally administers the lethal medication)."
+      },
+      {
+        ch: 16,
+        kind: "term",
+        type: "mcq",
+        text: "What distinguishes 'active euthanasia' from 'physician-assisted suicide'?",
+        options: [
+          { text: "In active euthanasia, a clinician intentionally administers the lethal medication at the patient's request; in physician-assisted suicide, the patient self-administers a prescribed medication.", correct: true },
+          { text: "Active euthanasia removes a ventilator, whereas physician-assisted suicide provides pain management only.", correct: false },
+          { text: "Active euthanasia is identical to hospice care, whereas physician-assisted suicide occurs only in hospitals.", correct: false },
+          { text: "There is no distinction; both terms mean withdrawing feeding tubes.", correct: false }
+        ],
+        explanation: "Active euthanasia = clinician administers the lethal medication directly; physician-assisted suicide = patient receives the prescription and chooses when to ingest it."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "Rather than continuing painful, invasive chemotherapy that will not cure his advanced cancer, 71-year-old Samuel transitions to an end-of-life care program at home that prioritizes pain management, emotional and spiritual support for him and his family, and honoring his personal wishes. Samuel is receiving:",
+        options: [
+          { text: "Hospice care (supporting dying with dignity)", correct: true },
+          { text: "Active euthanasia", correct: false },
+          { text: "Curative intensive care", correct: false },
+          { text: "Persistent vegetative management", correct: false }
+        ],
+        explanation: "Hospice is an end-of-life approach emphasizing pain management, psychological, spiritual, and social support, and dying with dignity aligned with the patient's values."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "Four-year-old Leo asks his mom when his late grandfather is 'coming back from being dead' and worries that Grandpa might be cold in the ground. By contrast, his 9-year-old sister understands that death is permanent, happens to all living things, and means the body no longer functions. This contrast reflects:",
+        options: [
+          { text: "Developmental changes in understanding death—young children view death as temporary/reversible, whereas middle-childhood children grasp irreversibility, universality, and nonfunctionality.", correct: true },
+          { text: "Leo experiencing the denial stage of Kübler-Ross's model.", correct: false },
+          { text: "Adolescent abstract reasoning emerging at age 9.", correct: false },
+          { text: "Abnormal grief requiring immediate hospitalization.", correct: false }
+        ],
+        explanation: "Preschoolers typically see death as temporary or sleep-like, while by middle childhood children understand death's permanence (irreversibility), universality, and cessation of biological functions."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "After 7-year-old Maya's mother passes away, her uncle wonders whether he should pull Maya out of school, cancel her soccer practices, and change her bedtime schedule completely. Based on research on supporting bereaved children, what is the best advice?",
+        options: [
+          { text: "Maintain familiar routines and everyday activities as much as possible, as predictability helps bereaved children feel safe and adapt to loss.", correct: true },
+          { text: "Eliminate all familiar routines immediately so Maya has no reminders of her mother.", correct: false },
+          { text: "Avoid mentioning her mother or answering questions about death.", correct: false },
+          { text: "Expect Maya to grieve identically to an adult in linear stages.", correct: false }
+        ],
+        explanation: "Maintaining familiar routines and everyday activities provides stability, security, and a healthy anchor that helps bereaved children adapt to loss."
+      },
+      {
+        ch: 16,
+        kind: "term",
+        type: "mcq",
+        text: "What is the 'widowhood effect'?",
+        options: [
+          { text: "An increased mortality risk (40–50%) within six months following the death of a spouse", correct: true },
+          { text: "A guaranteed decrease in social support lasting five years after divorce", correct: false },
+          { text: "The tendency for widowed adults to remarry within six months", correct: false },
+          { text: "A rapid increase in neuroticism that only affects women over 85", correct: false }
+        ],
+        explanation: "The widowhood effect refers to the 40–50% elevated risk of mortality in the six months after losing a spouse."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "After receiving a terminal diagnosis, a patient silently promises, 'If I eat strictly organic food and donate to charity every week, maybe I can live long enough to see my daughter graduate.' Which Kübler-Ross response does this illustrate?",
+        options: [
+          { text: "Bargaining", correct: true },
+          { text: "Denial", correct: false },
+          { text: "Anger", correct: false },
+          { text: "Acceptance", correct: false }
+        ],
+        explanation: "Bargaining involves attempts to regain control or alter the outcome ('If I do X, maybe I can delay or prevent this')."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "Upon hearing her prognosis, a patient insists, 'The lab must have mixed up my scans—I feel completely fine, this can't be happening!' Which Kübler-Ross response serves as this temporary shock buffer?",
+        options: [
+          { text: "Denial", correct: true },
+          { text: "Bargaining", correct: false },
+          { text: "Depression", correct: false },
+          { text: "Anger", correct: false }
+        ],
+        explanation: "Denial ('This can't be happening') acts as a temporary shock response used to buffer overwhelming emotion."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "A nursing student tells a grieving family, 'Your mom moved from anger to depression, so next she must reach acceptance and won't feel angry again.' Why is this statement inaccurate regarding Kübler-Ross's model?",
+        options: [
+          { text: "The stages are NOT linear or prescriptive—emotions can appear in any order, repeat, or coexist, and the model was originally proposed for terminal illness rather than grief broadly.", correct: true },
+          { text: "Acceptance always occurs before bargaining and depression.", correct: false },
+          { text: "Kübler-Ross argued that everyone skips anger and goes straight from denial to acceptance.", correct: false },
+          { text: "Acceptance means being happy and completely 'okay' with dying.", correct: false }
+        ],
+        explanation: "Kübler-Ross later clarified her stages were descriptive, not prescriptive: they are non-linear, can repeat or coexist, and acceptance means emotional peace/readiness—not 'being okay with it.'"
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "Two months after her husband's death, Diane spends the morning crying while looking through their wedding photos and yearning for his voice. In the afternoon, she meets with an accountant to learn how to manage the household taxes and bills that her husband always handled. According to the Dual Process Model of Bereavement, what is Diane demonstrating?",
+        options: [
+          { text: "Healthy oscillation between loss-oriented stressors (crying, yearning) and restoration-oriented stressors (learning new financial tasks)", correct: true },
+          { text: "Avoidant denial that prevents real grieving", correct: false },
+          { text: "Linear progression from depression to acceptance", correct: false },
+          { text: "Identity diffusion", correct: false }
+        ],
+        explanation: "The Dual Process Model describes healthy coping as oscillating between confronting grief (loss-oriented stressors) and rebuilding daily life/roles (restoration-oriented stressors)."
+      },
+      {
+        ch: 16,
+        kind: "scenario",
+        type: "mcq",
+        text: "After his wife passes away, Robert not only grieves her absence, but also struggles because she used to handle all the family finances, grocery planning, and holiday gatherings—leaving his daily routines disrupted. In the Dual Process Model, these role and routine disruptions are called:",
+        options: [
+          { text: "Secondary losses", correct: true },
+          { text: "Loss-oriented memories", correct: false },
+          { text: "Widowhood buffers", correct: false },
+          { text: "Clinical transitions", correct: false }
+        ],
+        explanation: "Secondary losses are disruptions in roles, routines, or responsibilities (such as managing finances previously handled by a spouse) that accompany bereavement."
+      },
+      {
+        ch: 16,
+        kind: "term",
+        type: "mcq",
+        text: "In Kübler-Ross's model, how is 'acceptance' properly characterized?",
+        options: [
+          { text: "Reaching a level of emotional peace or readiness—NOT necessarily 'being okay with' dying or the loss", correct: true },
+          { text: "Feeling cheerful and excited about the end of life", correct: false },
+          { text: "Refusing to acknowledge the reality of the diagnosis", correct: false },
+          { text: "A mandatory final stage that every dying person achieves", correct: false }
+        ],
+        explanation: "Acceptance is reaching emotional peace or readiness—not 'being okay with it'—and not everyone reaches it in a predictable sequence."
+      }
+    ];
+
+    // =========================================================================
+    // PROCEDURAL MCQ GENERATOR KNOWLEDGE BASE (Strictly Single-Choice — NO SATA)
+    // =========================================================================
+    const chapterConcepts = {
+      10: [
+        { term: "Social Referencing", desc: "looking at others' emotional expressions (emerging 6–10 months) for clues on how to interpret ambiguous events", cue: "an 8-month-old checking a parent's facial expression before approaching an unfamiliar toy" },
+        { term: "Stranger Wariness", desc: "fear or caution around unfamiliar adults that emerges around 6 months, increases until ~15 months, and then declines", cue: "a 12-month-old crying and clinging to a caregiver when an unfamiliar relative tries to hold them" },
+        { term: "Goodness of Fit", desc: "the compatibility between a child's temperament and their environment, especially parental child-rearing methods", cue: "parents adapting their daily routine to gently support a slow-to-warm-up or intense child" },
+        { term: "Hardiness", desc: "a stress-resilient orientation marked by a higher sense of personal control and self-efficacy", cue: "an adult coping with daily hassles by believing in their ability to handle challenges effectively" },
+        { term: "Experience Sampling Method", desc: "a real-time research technique capturing thoughts, emotions, and behaviors as they happen in daily life", cue: "prompting participants on their phones several times a day to report their current mood and context" },
+        { term: "Self-Conscious Emotions", desc: "emotions like empathy, pride, embarrassment, shame, and guilt that require self-awareness and emerge at 15–18 months", cue: "an 18-month-old looking sheepish and covering their face after accidentally spilling juice" }
+      ],
+      11: [
+        { term: "Categorical Self", desc: "early self-concept classifying oneself by concrete differences like sex, age, and physical traits", cue: "a preschooler describing themselves as 'a 4-year-old girl who is tall with curly hair'" },
+        { term: "Psychosocial Moratorium", desc: "an active exploration time-out period before committing to an identity", cue: "a college student trying different internships, clubs, and majors before choosing a career" },
+        { term: "Identity Foreclosure", desc: "committing to values or goals chosen by an authority figure without personal exploration", cue: "a teen choosing law school solely because their parents expect it, without exploring alternatives" },
+        { term: "Identity Diffusion", desc: "having neither explored nor committed to a sense of self, with little motivation for resolution", cue: "a young adult feeling uncertain about their future and avoiding any effort to explore options" },
+        { term: "Maturity Principle", desc: "early-adult personality development (ages 18–40) involving lower neuroticism and higher conscientiousness and agreeableness", cue: "a 32-year-old becoming calmer, more organized, and more cooperative than they were at 19" },
+        { term: "Life Review", desc: "a late-life reflective process of evaluating past experiences, making meaning, and finding acceptance", cue: "an 80-year-old reflecting on life's joys and regrets to achieve a sense of peace" }
+      ],
+      14: [
+        { term: "Autonomy-Supportive Parental Monitoring", desc: "warm, conversational interest in a teen's activities linked to well-being and delayed risky behavior", cue: "a parent regularly talking openly with their teen about friends and plans rather than spying" },
+        { term: "Authoritative Parenting", desc: "a parenting style combining high warmth with high structure, associated with the best developmental outcomes", cue: "a caregiver setting clear rules, explaining reasons, listening warmly, and encouraging independence" },
+        { term: "Socioemotional Selectivity Theory (SST)", desc: "the theory that older adults prioritize emotionally meaningful ties over broad social networks due to shortened time perspective", cue: "a 75-year-old choosing to spend time with two close lifelong friends rather than meeting acquaintances" },
+        { term: "Rough-and-Tumble Play", desc: "playful physical chasing and wrestling that builds motor coordination and social-cue sensitivity", cue: "elementary school children laughing while playfully chasing and wrestling on the playground" },
+        { term: "Sociodramatic Play", desc: "make-believe role-playing where children practice explaining ideas and regulating emotions", cue: "young children acting out roles like doctors or astronauts to negotiate a shared story" },
+        { term: "Withdrawn-Rejected Status", desc: "a peer status marked by social anxiety, expecting rejection, and frequent exclusion", cue: "a shy, anxious child who expects classmates to reject them and is often left out" }
+      ],
+      16: [
+        { term: "Whole Brain Death", desc: "irreversible cessation of all brain activity including brainstem reflexes, confirmed across time points (e.g., repeated 24 hours later)", cue: "physicians confirming absent brainstem reflexes and flat EEG twice, 24 hours apart" },
+        { term: "Passive Euthanasia", desc: "withholding or withdrawing life-sustaining treatment to allow natural death", cue: "discontinuing a ventilator for a terminally ill patient per their advance directive" },
+        { term: "Physician-Assisted Suicide", desc: "providing a prescription for life-ending medication that the patient chooses when to ingest", cue: "an eligible terminally ill patient receiving a lethal prescription to self-administer at home" },
+        { term: "Hospice Care", desc: "end-of-life care emphasizing pain management, psychological/spiritual/social support, and dying with dignity", cue: "shifting from curative treatments to comfort-focused home care honoring a patient's values" },
+        { term: "Widowhood Effect", desc: "the 40–50% increased mortality risk within six months following the death of a spouse", cue: "epidemiological data showing elevated death rates among bereaved spouses in the first 6 months" },
+        { term: "Dual Process Model of Bereavement", desc: "grief coping characterized by oscillating between loss-oriented stressors and restoration-oriented stressors", cue: "a bereaved spouse alternating between mourning memories and learning to manage new household roles" }
+      ]
+    };
+
+    // Generates ONLY single-choice MCQs (Direct Term, Contrast, or Mini-Scenario — ZERO SATA)
+    function generateDynamicQuestionForUnit(chId, existingTextsSet) {
+      const pool = chapterConcepts[chId];
+      if (!pool || pool.length < 4) return null;
+
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const roll = Math.random();
+        const picked = shuffleArray(pool);
+
+        if (roll < 0.34) {
+          // Direct Term MCQ
+          const target = picked[0];
+          const distractors = picked.slice(1, 4);
+          const stems = [
+            `Which PSYC2000 concept is defined as ${target.desc}?`,
+            `In Chapter ${chId}, ${target.desc} specifically describes:`,
+            `Which term best matches this definition: ${target.desc}?`
+          ];
+          const qText = stems[Math.floor(Math.random() * stems.length)];
+          if (existingTextsSet.has(qText)) continue;
+
+          return {
+            ch: chId,
+            kind: "term",
+            type: "mcq",
+            generated: true,
+            text: qText,
+            options: shuffleArray([
+              { text: target.term, correct: true },
+              ...distractors.map(d => ({ text: d.term, correct: false }))
+            ]),
+            explanation: `${target.term} is defined as ${target.desc}.`
+          };
+        } else if (roll < 0.67) {
+          // Mini-Scenario Application MCQ
+          const target = picked[0];
+          const distractors = picked.slice(1, 4);
+          const qText = `Scenario: Consider ${target.cue}. Which concept from Chapter ${chId} is best illustrated by this example?`;
+          if (existingTextsSet.has(qText)) continue;
+
+          return {
+            ch: chId,
+            kind: "scenario",
+            type: "mcq",
+            generated: true,
+            text: qText,
+            options: shuffleArray([
+              { text: target.term, correct: true },
+              ...distractors.map(d => ({ text: d.term, correct: false }))
+            ]),
+            explanation: `This scenario illustrates ${target.term}, which involves ${target.desc}.`
+          };
+        } else {
+          // Two-Term Contrast MCQ
+          const a = picked[0];
+          const b = picked[1];
+          const c = picked[2];
+          const d = picked[3];
+          const qText = `________ refers to ${a.desc}, whereas ________ refers to ${b.desc}.`;
+          if (existingTextsSet.has(qText)) continue;
+
+          return {
+            ch: chId,
+            kind: "term",
+            type: "mcq",
+            generated: true,
+            text: qText,
+            options: shuffleArray([
+              { text: `${a.term}; ${b.term}`, correct: true },
+              { text: `${b.term}; ${a.term}`, correct: false },
+              { text: `${a.term}; ${c.term}`, correct: false },
+              { text: `${d.term}; ${b.term}`, correct: false }
+            ]),
+            explanation: `${a.term} involves ${a.desc}, while ${b.term} involves ${b.desc}.`
+          };
+        }
+      }
+
+      return null;
+    }
+
+    // =========================================================================
+    // STATE & ENGINE
+    // =========================================================================
+    let currentFilter = "all";
+    let shuffledQuestions = [];
+    let activeQuestions = [];
+    let generatedQuestions = [];
+    let userState = new Map();
+    let incorrectQids = new Set();
+    let flaggedQids = new Set();
+    let customQuizQids = [];
+    let searchString = "";
+
+    let carouselMode = false;
+    let carouselIndex = 0;
+    let examMode = false;
+    let examGraded = false;
+    let flashcardMode = false;
+
+    let timerInterval = null;
+    let timeLeft = 0;
+
+    // LocalStorage keys (unique to PSYC2000)
+    const LS_STATE = "psyc2000_final_v2_state";
+    const LS_SETTINGS = "psyc2000_final_v2_settings";
+    const LS_INCORRECT = "psyc2000_final_v2_incorrect";
+    const LS_FLAGGED = "psyc2000_final_v2_flagged";
+    const LS_QUICK20 = "psyc2000_final_v2_quick20";
+    const LS_SIM60 = "psyc2000_final_v2_sim60";
+    const LS_GENERATED = "psyc2000_final_v2_generated";
+
+    // -------------------------------------------------------------------------
+    // Reusable In-Page Dialog Modal (no browser alert/confirm)
+    // -------------------------------------------------------------------------
+    function showDialog({ title, message, isConfirm = false, confirmLabel = "Confirm", onConfirm = null }) {
+      const modal = document.getElementById("dialogModal");
+      document.getElementById("dialogTitle").textContent = title;
+      document.getElementById("dialogMessage").textContent = message;
+      const actions = document.getElementById("dialogActions");
+      actions.innerHTML = "";
+
+      if (isConfirm) {
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "modal-btn-secondary";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.onclick = closeDialog;
+        actions.appendChild(cancelBtn);
+
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "submit-q-btn";
+        okBtn.style.marginTop = "0";
+        okBtn.textContent = confirmLabel;
+        okBtn.onclick = () => {
+          closeDialog();
+          if (typeof onConfirm === "function") onConfirm();
+        };
+        actions.appendChild(okBtn);
+      } else {
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "submit-q-btn";
+        okBtn.style.marginTop = "0";
+        okBtn.textContent = "OK";
+        okBtn.onclick = closeDialog;
+        actions.appendChild(okBtn);
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function closeDialog() {
+      document.getElementById("dialogModal").style.display = "none";
+    }
+
+    // -------------------------------------------------------------------------
+    // Initialization & Persistence
+    // -------------------------------------------------------------------------
+    function init() {
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}");
+        if (savedSettings.isDark) toggleTheme(true);
+        if (savedSettings.carouselMode) carouselMode = true;
+        if (savedSettings.examMode) examMode = true;
+        if (savedSettings.examGraded) examGraded = true;
+        if (savedSettings.flashcardMode) {
+          flashcardMode = true;
+          carouselMode = true;
+        }
+      } catch (e) {}
+
+      syncHeaderButtons();
+
+      try {
+        const savedState = JSON.parse(localStorage.getItem(LS_STATE) || "[]");
+        savedState.forEach(item => userState.set(item.qid, item.state));
+
+        const savedIncorrect = JSON.parse(localStorage.getItem(LS_INCORRECT) || "[]");
+        savedIncorrect.forEach(id => incorrectQids.add(id));
+
+        const savedFlagged = JSON.parse(localStorage.getItem(LS_FLAGGED) || "[]");
+        savedFlagged.forEach(id => flaggedQids.add(id));
+
+        const savedGen = JSON.parse(localStorage.getItem(LS_GENERATED) || "[]");
+        if (Array.isArray(savedGen)) generatedQuestions = savedGen;
+      } catch (e) {}
+
+      buildShuffledQuestionSet();
+      buildNavTabs();
+      buildCustomQuizUnitList();
+
+      const cqCountInput = document.getElementById("cqCount");
+      if (cqCountInput) cqCountInput.max = String(shuffledQuestions.length);
+
+      setActiveQuestions("all");
+      updateIncorrectTabCount();
+      updateFlaggedTabCount();
+      updateGeneratorBar();
+      renderQuestions();
+      updateScore();
+    }
+
+    function syncHeaderButtons() {
+      document.getElementById("modeToggleBtn").innerHTML = examMode ? "🎓 Exam" : "📖 Study";
+      document.getElementById("modeToggleBtn").classList.toggle("active", examMode);
+      document.getElementById("layoutToggleBtn").innerHTML = carouselMode ? "🔄 Carousel" : "📜 List";
+      document.getElementById("layoutToggleBtn").classList.toggle("active", carouselMode);
+      document.getElementById("flashcardToggleBtn").innerHTML = flashcardMode ? "📇 Flashcards: ON" : "📇 Flashcards";
+      document.getElementById("flashcardToggleBtn").classList.toggle("active", flashcardMode);
+      document.getElementById("themeToggleBtn").innerHTML = document.body.classList.contains("dark-mode")
+        ? "🌙 Dark"
+        : "☀️ Light";
+    }
+
+    function saveState() {
+      try {
+        const stateArr = Array.from(userState.entries()).map(([qid, state]) => ({ qid, state }));
+        localStorage.setItem(LS_STATE, JSON.stringify(stateArr));
+        localStorage.setItem(LS_INCORRECT, JSON.stringify(Array.from(incorrectQids)));
+        localStorage.setItem(LS_FLAGGED, JSON.stringify(Array.from(flaggedQids)));
+        localStorage.setItem(LS_GENERATED, JSON.stringify(generatedQuestions));
+        localStorage.setItem(
+          LS_SETTINGS,
+          JSON.stringify({
+            isDark: document.body.classList.contains("dark-mode"),
+            carouselMode,
+            examMode,
+            examGraded,
+            flashcardMode
+          })
+        );
+      } catch (e) {}
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildShuffledQuestionSet() {
+      const combined = [
+        ...questionBank.map((q, index) => ({ ...q, qid: index })),
+        ...generatedQuestions.map((q, idx) => ({ ...q, qid: q.qid ?? (10000 + idx) }))
+      ];
+      shuffledQuestions = shuffleArray(
+        combined.map(q => ({
+          ...q,
+          options: shuffleArray(q.options)
+        }))
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Dynamic Question Generation Actions
+    // -------------------------------------------------------------------------
+    function updateGeneratorBar() {
+      const genBar = document.getElementById("generatorBar");
+      const titleEl = document.getElementById("genTitle");
+      const subEl = document.getElementById("genSub");
+      const btnEl = document.getElementById("generateBtn");
+      const clearBtn = document.getElementById("clearGenBtn");
+      if (!genBar || !titleEl || !btnEl) return;
+
+      const hideOnTabs = ["flagged", "incorrect"];
+      if (hideOnTabs.includes(String(currentFilter))) {
+        genBar.style.display = "none";
+        return;
+      }
+      genBar.style.display = "block";
+
+      const numericCh = Number(currentFilter);
+      const secObj = sections.find(s => s.id === numericCh);
+
+      if (secObj) {
+        titleEl.textContent = `✨ Question Generator — ${secObj.label}`;
+        subEl.textContent = `Generate fresh single-choice scenario, direct-term, and contrast MCQs for ${secObj.label} (no SATA).`;
+        btnEl.textContent = `✨ Generate for ${secObj.label.split(":")[0]}`;
+      } else if (currentFilter === "generated") {
+        titleEl.textContent = "✨ Question Generator — Generated Questions (All Chapters)";
+        subEl.textContent = "Create fresh randomized MCQs across Chapters 10, 11, 14, and 16 (no SATA).";
+        btnEl.textContent = "✨ Generate More Questions";
+      } else {
+        titleEl.textContent = "✨ Question Generator — All Chapters (Single-Choice MCQ)";
+        subEl.textContent = "Create fresh scenario, direct-term, and contrast MCQs across Chapters 10, 11, 14 & 16 (no SATA).";
+        btnEl.textContent = "✨ Generate New Questions";
+      }
+
+      if (clearBtn) {
+        if (generatedQuestions.length > 0) {
+          clearBtn.style.display = "inline-block";
+          clearBtn.textContent = `Clear Generated (${generatedQuestions.length})`;
+        } else {
+          clearBtn.style.display = "none";
+        }
+      }
+    }
+
+    function handleGenerateQuestions() {
+      const count = parseInt(document.getElementById("genCountSelect").value, 10) || 5;
+      const numericCh = Number(currentFilter);
+      const targetUnits = sections.some(s => s.id === numericCh)
+        ? [numericCh]
+        : shuffleArray(sections.map(s => s.id));
+
+      const existingTexts = new Set(shuffledQuestions.map(q => q.text));
+      const newlyCreated = [];
+      let nextQid = generatedQuestions.reduce((max, q) => Math.max(max, q.qid || 10000), 10000) + 1;
+
+      for (let i = 0; i < count; i++) {
+        const unitId = targetUnits.length === 1
+          ? targetUnits[0]
+          : targetUnits[i % targetUnits.length];
+
+        let q = generateDynamicQuestionForUnit(unitId, existingTexts);
+
+        if (!q && targetUnits.length > 1) {
+          for (const fallbackUnit of shuffleArray(targetUnits)) {
+            q = generateDynamicQuestionForUnit(fallbackUnit, existingTexts);
+            if (q) break;
+          }
+        }
+
+        if (q) {
+          q.qid = nextQid++;
+          existingTexts.add(q.text);
+          newlyCreated.push(q);
+        }
+      }
+
+      if (newlyCreated.length === 0) {
+        showDialog({
+          title: "Bank Limit Reached",
+          message: "All unique combinations for this chapter have already been generated. Try another chapter or clear generated questions to start fresh."
+        });
+        return;
+      }
+
+      generatedQuestions.unshift(...newlyCreated);
+      shuffledQuestions.unshift(...newlyCreated);
+
+      refreshTabCounts();
+      saveState();
+
+      if (currentFilter === "quick20" || currentFilter === "sim60" || currentFilter === "custom") {
+        const allBtn = document.getElementById("tab-all");
+        if (allBtn) filterQuestions("all", allBtn);
+      } else {
+        setActiveQuestions(currentFilter);
+        carouselIndex = 0;
+        renderQuestions();
+        updateScore();
+      }
+      updateGeneratorBar();
+    }
+
+    function promptClearGenerated() {
+      showDialog({
+        title: "Clear Generated Questions",
+        message: `Remove all ${generatedQuestions.length} generated questions? Your original ${questionBank.length} exam questions and their progress will stay intact.`,
+        isConfirm: true,
+        confirmLabel: "Clear Generated",
+        onConfirm: () => {
+          generatedQuestions.forEach(q => {
+            userState.delete(q.qid);
+            incorrectQids.delete(q.qid);
+            flaggedQids.delete(q.qid);
+          });
+          generatedQuestions = [];
+          buildShuffledQuestionSet();
+          refreshTabCounts();
+          updateIncorrectTabCount();
+          updateFlaggedTabCount();
+          setActiveQuestions(currentFilter);
+          updateGeneratorBar();
+          renderQuestions();
+          updateScore();
+          saveState();
+        }
+      });
+    }
+
+    function refreshTabCounts() {
+      const totalCount = shuffledQuestions.length;
+      const scenCount = shuffledQuestions.filter(q => q.kind === "scenario").length;
+      const termCount = shuffledQuestions.filter(q => q.kind === "term").length;
+
+      document.getElementById("header-subtitle").textContent =
+        `${totalCount} Single-Choice MCQs • ${scenCount} Scenarios & ${termCount} Direct Terms • Chapters 10, 11, 14 & 16`;
+
+      const allTab = document.getElementById("tab-all");
+      if (allTab) allTab.textContent = `All (${totalCount})`;
+
+      const scenTab = document.getElementById("tab-scenario");
+      if (scenTab) scenTab.textContent = `🟣 Scenarios (${scenCount})`;
+
+      const termTab = document.getElementById("tab-term");
+      if (termTab) termTab.textContent = `🔵 Direct Terms (${termCount})`;
+
+      const generatedTab = document.getElementById("tab-generated");
+      if (generatedTab) {
+        const genCount = shuffledQuestions.filter(q => Boolean(q.generated)).length;
+        generatedTab.textContent = `✨ Generated (${genCount})`;
+      }
+
+      sections.forEach(sec => {
+        const tab = document.getElementById(`tab-${sec.id}`);
+        if (tab) {
+          const count = shuffledQuestions.filter(q => q.ch === sec.id).length;
+          tab.textContent = `${sec.label} (${count})`;
+        }
+      });
+
+      const cqCountInput = document.getElementById("cqCount");
+      if (cqCountInput) cqCountInput.max = String(totalCount);
+    }
+
+    // -------------------------------------------------------------------------
+    // Navigation & Filtering
+    // -------------------------------------------------------------------------
+    function buildNavTabs() {
+      const nav = document.getElementById("navTabs");
+      nav.innerHTML = "";
+      const totalCount = shuffledQuestions.length;
+      const scenCount = shuffledQuestions.filter(q => q.kind === "scenario").length;
+      const termCount = shuffledQuestions.filter(q => q.kind === "term").length;
+
+      document.getElementById("header-subtitle").textContent =
+        `${totalCount} Single-Choice MCQs • ${scenCount} Scenarios & ${termCount} Direct Terms • Chapters 10, 11, 14 & 16`;
+
+      // All tab
+      const allBtn = document.createElement("button");
+      allBtn.className = "filter-btn active";
+      allBtn.dataset.filter = "all";
+      allBtn.id = "tab-all";
+      allBtn.type = "button";
+      allBtn.textContent = `All (${totalCount})`;
+      nav.appendChild(allBtn);
+
+      // Quick 20 tab
+      const q20Btn = document.createElement("button");
+      q20Btn.className = "filter-btn";
+      q20Btn.dataset.filter = "quick20";
+      q20Btn.type = "button";
+      q20Btn.style.cssText = "color: var(--accent); border-color: var(--accent);";
+      q20Btn.textContent = "⚡ Quick 20";
+      nav.appendChild(q20Btn);
+
+      // 60-Question Final Exam Simulator tab
+      const sim60Btn = document.createElement("button");
+      sim60Btn.className = "filter-btn";
+      sim60Btn.dataset.filter = "sim60";
+      sim60Btn.type = "button";
+      sim60Btn.style.cssText = "color: #0284c7; border-color: #0284c7; font-weight: 700;";
+      sim60Btn.textContent = "🎯 60-Q Final Sim";
+      nav.appendChild(sim60Btn);
+
+      // Custom Quiz tab
+      const customBtn = document.createElement("button");
+      customBtn.className = "filter-btn";
+      customBtn.dataset.filter = "custom";
+      customBtn.type = "button";
+      customBtn.style.cssText = "color: #d946ef; border-color: #d946ef;";
+      customBtn.textContent = "🛠️ Custom Quiz";
+      customBtn.addEventListener("click", openCustomQuiz);
+      nav.appendChild(customBtn);
+
+      // Purple Scenario Questions Tab
+      const scenBtn = document.createElement("button");
+      scenBtn.className = "filter-btn scenario-tab-btn";
+      scenBtn.dataset.filter = "scenario";
+      scenBtn.id = "tab-scenario";
+      scenBtn.type = "button";
+      scenBtn.textContent = `🟣 Scenarios (${scenCount})`;
+      nav.appendChild(scenBtn);
+
+      // Blue Direct Term Questions Tab
+      const termBtn = document.createElement("button");
+      termBtn.className = "filter-btn term-tab-btn";
+      termBtn.dataset.filter = "term";
+      termBtn.id = "tab-term";
+      termBtn.type = "button";
+      termBtn.textContent = `🔵 Direct Terms (${termCount})`;
+      nav.appendChild(termBtn);
+
+      // Green Generated Questions Tab
+      const generatedCount = shuffledQuestions.filter(q => Boolean(q.generated)).length;
+      const generatedBtn = document.createElement("button");
+      generatedBtn.className = "filter-btn generated-tab-btn";
+      generatedBtn.dataset.filter = "generated";
+      generatedBtn.id = "tab-generated";
+      generatedBtn.type = "button";
+      generatedBtn.textContent = `✨ Generated (${generatedCount})`;
+      nav.appendChild(generatedBtn);
+
+      // Chapter tabs
+      sections.forEach(sec => {
+        const count = shuffledQuestions.filter(q => q.ch === sec.id).length;
+        const btn = document.createElement("button");
+        btn.className = "filter-btn";
+        btn.dataset.filter = String(sec.id);
+        btn.id = `tab-${sec.id}`;
+        btn.type = "button";
+        btn.textContent = `${sec.label} (${count})`;
+        nav.appendChild(btn);
+      });
+
+      // Flagged tab
+      const flaggedBtn = document.createElement("button");
+      flaggedBtn.className = "filter-btn";
+      flaggedBtn.dataset.filter = "flagged";
+      flaggedBtn.id = "tab-flagged";
+      flaggedBtn.type = "button";
+      flaggedBtn.style.cssText = "color: #ca8a04; border-color: #facc15;";
+      flaggedBtn.textContent = "📌 Flagged (0)";
+      nav.appendChild(flaggedBtn);
+
+      // Review Incorrect tab
+      const incBtn = document.createElement("button");
+      incBtn.className = "filter-btn";
+      incBtn.dataset.filter = "incorrect";
+      incBtn.id = "tab-incorrect";
+      incBtn.type = "button";
+      incBtn.style.cssText = "color: var(--wrong-text); border-color: var(--wrong-border);";
+      incBtn.textContent = "Review Incorrect (0)";
+      nav.appendChild(incBtn);
+
+      // Reset Progress button
+      const resetBtn = document.createElement("button");
+      resetBtn.className = "reset-btn";
+      resetBtn.id = "resetBtn";
+      resetBtn.type = "button";
+      resetBtn.textContent = "Reset Progress";
+      resetBtn.addEventListener("click", promptResetAttempt);
+      nav.appendChild(resetBtn);
+    }
+
+    function buildCustomQuizUnitList() {
+      const container = document.getElementById("cqUnitsContainer");
+      container.innerHTML = "";
+      sections.forEach(sec => {
+        const label = document.createElement("label");
+        label.style.cssText = "display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;";
+        label.innerHTML = `<input type="checkbox" class="cq-ch" value="${sec.id}" checked> ${escapeHTML(sec.label)}`;
+        container.appendChild(label);
+      });
+    }
+
+    function setAllCustomUnits(checked) {
+      document.querySelectorAll(".cq-ch").forEach(cb => {
+        cb.checked = checked;
+      });
+    }
+
+    function generateQuick20() {
+      let q20 = [];
+      try {
+        q20 = JSON.parse(localStorage.getItem(LS_QUICK20) || "[]");
+      } catch (e) {}
+
+      if (q20.length !== 20) {
+        const picked = [];
+        sections.forEach(sec => {
+          picked.push(...shuffleArray(shuffledQuestions.filter(q => q.ch === sec.id)).slice(0, 5));
+        });
+        q20 = shuffleArray(picked).slice(0, 20).map(q => q.qid);
+        try {
+          localStorage.setItem(LS_QUICK20, JSON.stringify(q20));
+        } catch (e) {}
+      }
+      return q20;
+    }
+
+    function generateSim60() {
+      let sim60 = [];
+      try {
+        sim60 = JSON.parse(localStorage.getItem(LS_SIM60) || "[]");
+      } catch (e) {}
+
+      if (sim60.length !== 60) {
+        const picked = [
+          ...shuffleArray(shuffledQuestions.filter(q => q.ch === 10)).slice(0, 18),
+          ...shuffleArray(shuffledQuestions.filter(q => q.ch === 11)).slice(0, 16),
+          ...shuffleArray(shuffledQuestions.filter(q => q.ch === 14)).slice(0, 14),
+          ...shuffleArray(shuffledQuestions.filter(q => q.ch === 16)).slice(0, 12)
+        ];
+        const pickedSet = new Set(picked.map(q => q.qid));
+        if (picked.length < 60) {
+          picked.push(
+            ...shuffleArray(shuffledQuestions.filter(q => !pickedSet.has(q.qid))).slice(0, 60 - picked.length)
+          );
+        }
+        sim60 = shuffleArray(picked).slice(0, 60).map(q => q.qid);
+        try {
+          localStorage.setItem(LS_SIM60, JSON.stringify(sim60));
+        } catch (e) {}
+      }
+      return sim60;
+    }
+
+    function setActiveQuestions(filterKey) {
+      currentFilter = filterKey;
+      let baseList = [];
+
+      if (filterKey === "all") {
+        baseList = [...shuffledQuestions];
+      } else if (filterKey === "incorrect") {
+        baseList = shuffledQuestions.filter(q => incorrectQids.has(q.qid));
+      } else if (filterKey === "flagged") {
+        baseList = shuffledQuestions.filter(q => flaggedQids.has(q.qid));
+      } else if (filterKey === "quick20") {
+        const q20Ids = new Set(generateQuick20());
+        baseList = shuffledQuestions.filter(q => q20Ids.has(q.qid));
+      } else if (filterKey === "sim60") {
+        const sim60Ids = new Set(generateSim60());
+        baseList = shuffledQuestions.filter(q => sim60Ids.has(q.qid));
+      } else if (filterKey === "custom") {
+        const cqIds = new Set(customQuizQids);
+        baseList = shuffledQuestions.filter(q => cqIds.has(q.qid));
+      } else if (filterKey === "scenario") {
+        baseList = shuffledQuestions.filter(q => q.kind === "scenario");
+      } else if (filterKey === "term") {
+        baseList = shuffledQuestions.filter(q => q.kind === "term");
+      } else if (filterKey === "generated") {
+        baseList = shuffledQuestions.filter(q => Boolean(q.generated));
+      } else {
+        baseList = shuffledQuestions.filter(q => String(q.ch) === String(filterKey));
+      }
+
+      if (searchString.trim() !== "") {
+        const lowerSearch = searchString.toLowerCase();
+        baseList = baseList.filter(
+          q =>
+            q.text.toLowerCase().includes(lowerSearch) ||
+            q.options.some(o => o.text.toLowerCase().includes(lowerSearch)) ||
+            q.explanation.toLowerCase().includes(lowerSearch)
+        );
+      }
+
+      activeQuestions = baseList;
+      carouselIndex = 0;
+    }
+
+    function handleSearch() {
+      searchString = document.getElementById("searchInput").value;
+      setActiveQuestions(currentFilter);
+      renderQuestions();
+      updateScore();
+    }
+
+    function promptResetAttempt() {
+      showDialog({
+        title: "Reset Progress",
+        message: "Are you sure you want to clear all saved answers, flagged items, and scores?",
+        isConfirm: true,
+        confirmLabel: "Reset All",
+        onConfirm: resetAttempt
+      });
+    }
+
+    function resetAttempt() {
+      userState.clear();
+      incorrectQids.clear();
+      flaggedQids.clear();
+      try {
+        localStorage.removeItem(LS_QUICK20);
+        localStorage.removeItem(LS_SIM60);
+      } catch (e) {}
+      examGraded = false;
+      saveState();
+
+      buildShuffledQuestionSet();
+      setActiveQuestions(currentFilter);
+      updateIncorrectTabCount();
+      updateFlaggedTabCount();
+      updateGeneratorBar();
+      renderQuestions();
+      updateScore();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterQuestions(filterKey, button) {
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      setActiveQuestions(filterKey);
+      updateGeneratorBar();
+      renderQuestions();
+      updateScore();
+    }
+
+    function updateScore() {
+      const gradeBar = document.getElementById("examGradeBar");
+      if (examMode && !examGraded) {
+        document.getElementById("score-counter").textContent = "Grade: --%";
+        gradeBar.style.display = "block";
+        return;
+      }
+      gradeBar.style.display = "none";
+
+      let submittedCount = 0;
+      let totalScore = 0;
+
+      userState.forEach(state => {
+        if (state.submitted) {
+          submittedCount++;
+          totalScore += state.score;
+        }
+      });
+
+      const grade = submittedCount > 0 ? Math.round((totalScore / submittedCount) * 100) : 0;
+      const scoreElem = document.getElementById("score-counter");
+      scoreElem.textContent = `Grade: ${grade}%`;
+      scoreElem.title = `Answered ${submittedCount} / ${shuffledQuestions.length}`;
+    }
+
+    function updateIncorrectTabCount() {
+      const btn = document.getElementById("tab-incorrect");
+      if (btn) btn.textContent = `Review Incorrect (${incorrectQids.size})`;
+    }
+
+    function updateFlaggedTabCount() {
+      const btn = document.getElementById("tab-flagged");
+      if (btn) btn.textContent = `📌 Flagged (${flaggedQids.size})`;
+    }
+
+    function toggleFlag(qid, event) {
+      if (event) event.stopPropagation();
+      if (flaggedQids.has(qid)) flaggedQids.delete(qid);
+      else flaggedQids.add(qid);
+
+      updateFlaggedTabCount();
+      saveState();
+
+      const btn = document.getElementById(`flag-${qid}`);
+      if (btn) btn.classList.toggle("flagged", flaggedQids.has(qid));
+
+      if (currentFilter === "flagged" && !flaggedQids.has(qid)) {
+        setActiveQuestions("flagged");
+        renderQuestions();
+      }
+    }
+
+    function rateConfidence(qid, rating) {
+      if (rating === "hard" || rating === "guessed") flaggedQids.add(qid);
+      else if (rating === "knew") flaggedQids.delete(qid);
+
+      updateFlaggedTabCount();
+      saveState();
+
+      const flagBtn = document.getElementById(`flag-${qid}`);
+      if (flagBtn) flagBtn.classList.toggle("flagged", flaggedQids.has(qid));
+
+      const fbBox = document.getElementById(`feedback_${qid}`);
+      if (fbBox) {
+        const existingAck = fbBox.querySelector(".conf-ack");
+        if (existingAck) existingAck.remove();
+        const ack = document.createElement("div");
+        ack.className = "conf-ack";
+        ack.style.cssText = "font-size: 0.8rem; font-weight: bold; margin-top: 8px;";
+        ack.textContent = rating === "knew" ? "✔ Marked as known (unflagged)" : "📌 Flagged for review";
+        fbBox.appendChild(ack);
+      }
+    }
+
+    function promptGradeExam() {
+      showDialog({
+        title: "Grade Exam",
+        message: "Are you ready to submit and grade your exam? Unanswered questions in the current view will be marked incorrect.",
+        isConfirm: true,
+        confirmLabel: "Grade Exam",
+        onConfirm: gradeExam
+      });
+    }
+
+    function gradeExam() {
+      activeQuestions.forEach(q => {
+        let state = userState.get(q.qid);
+        if (!state) {
+          state = { submitted: false, selected: [], score: 0 };
+          userState.set(q.qid, state);
+        }
+
+        if (!state.submitted) {
+          if (state.selected && state.selected.length > 0) {
+            state.score = q.options[state.selected[0]]?.correct ? 1 : 0;
+          } else {
+            state.score = 0;
+          }
+
+          state.submitted = true;
+          if (state.score < 1) incorrectQids.add(q.qid);
+          else incorrectQids.delete(q.qid);
+        }
+      });
+
+      examGraded = true;
+      saveState();
+      updateIncorrectTabCount();
+      renderQuestions();
+      updateScore();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // -------------------------------------------------------------------------
+    // Rendering (List, Carousel, Flashcards)
+    // -------------------------------------------------------------------------
+    function retryQuestion(qid) {
+      userState.delete(qid);
+      if (examMode) examGraded = false;
+      saveState();
+      updateScore();
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      if (currentFilter === "incorrect" && activeQuestions.length > 0) {
+        const retryBtn = document.createElement("button");
+        retryBtn.className = "submit-q-btn";
+        retryBtn.style.cssText = "margin-bottom: 20px; width: 100%; background-color: var(--text-muted); border-color: var(--text-muted);";
+        retryBtn.textContent = "Retry All Incorrect Questions";
+        retryBtn.onclick = () => {
+          activeQuestions.forEach(q => userState.delete(q.qid));
+          if (examMode) examGraded = false;
+          carouselIndex = 0;
+          renderQuestions();
+          updateIncorrectTabCount();
+          updateScore();
+          saveState();
+        };
+        container.appendChild(retryBtn);
+      }
+
+      if (currentFilter === "flagged" && activeQuestions.length > 0) {
+        const retryFlaggedBtn = document.createElement("button");
+        retryFlaggedBtn.className = "submit-q-btn";
+        retryFlaggedBtn.style.cssText = "margin-bottom: 20px; width: 100%; background-color: #d97706; border-color: #d97706;";
+        retryFlaggedBtn.textContent = "↻ Retry All Flagged Questions";
+        retryFlaggedBtn.onclick = () => {
+          activeQuestions.forEach(q => userState.delete(q.qid));
+          if (examMode) examGraded = false;
+          carouselIndex = 0;
+          renderQuestions();
+          updateFlaggedTabCount();
+          updateScore();
+          saveState();
+        };
+        container.appendChild(retryFlaggedBtn);
+      }
+
+      if (activeQuestions.length === 0) {
+        const emptyMsg = currentFilter === "generated"
+          ? "No generated questions yet! Click '✨ Generate More Questions' above to create some."
+          : "No questions to display here!";
+        container.innerHTML = `<p style="text-align:center; margin-top:40px; font-weight:600; color:var(--text-muted);">${emptyMsg}</p>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      let renderList = activeQuestions;
+      if (carouselMode) {
+        if (carouselIndex >= activeQuestions.length) carouselIndex = activeQuestions.length - 1;
+        if (carouselIndex < 0) carouselIndex = 0;
+        renderList = [activeQuestions[carouselIndex]];
+      }
+
+      // Flashcard Mode Rendering
+      if (flashcardMode) {
+        renderList.forEach(q => {
+          const displayIndex = carouselMode ? carouselIndex : activeQuestions.indexOf(q);
+          const card = document.createElement("div");
+          card.className = "flashcard-container";
+          card.id = `qcard-${q.qid}`;
+
+          const flagClass = flaggedQids.has(q.qid) ? "flagged" : "";
+          const secObj = sections.find(s => s.id === q.ch);
+          const secTag = secObj ? secObj.label.split(":")[0] : `Ch ${q.ch}`;
+          const kindBadge = q.kind === "scenario"
+            ? '<span class="q-cat scenario-tag">Scenario</span>'
+            : '<span class="q-cat term-tag">Direct Term</span>';
+          const genBadge = q.generated ? '<span class="q-cat gen-tag">Generated</span>' : "";
+          const correctText = q.options.find(o => o.correct)?.text || "";
+
+          card.innerHTML = `
+            <div class="flashcard-inner" id="fc-inner-${q.qid}">
+              <div class="flashcard-front">
+                <div class="q-header" style="width: 100%; position: absolute; top: 18px; left: 0; padding: 0 20px;">
+                  <span class="q-num">Flashcard ${displayIndex + 1} of ${activeQuestions.length}</span>
+                  <div class="q-badges">
+                    <span class="q-cat">${escapeHTML(secTag)}</span>
+                    ${kindBadge}
+                    ${genBadge}
+                    <span id="flag-${q.qid}" class="flag-btn ${flagClass}" onclick="toggleFlag(${q.qid}, event)" title="Flag for review">📌</span>
+                  </div>
+                </div>
+                <div class="q-text" style="font-size: 1.08rem; margin-top: 42px;">${escapeHTML(q.text)}</div>
+                <button class="submit-q-btn" type="button" style="margin-top: auto; padding: 11px 22px;" onclick="flipCard(${q.qid})">Flip Card (Spacebar)</button>
+              </div>
+              <div class="flashcard-back">
+                <h3 style="color: var(--correct-text); margin-bottom: 14px;">Correct Answer:</h3>
+                <p style="font-weight: 700; font-size: 1.02rem; margin-bottom: 18px; text-align: left; width: 100%;">• ${escapeHTML(correctText)}</p>
+                <div style="font-size: 0.92rem; color: var(--text-muted); text-align: left; background: rgba(128,128,128,0.08); padding: 14px; border-radius: 8px; width: 100%;">
+                  <strong>Explanation:</strong> ${escapeHTML(q.explanation)}
+                </div>
+                <div class="fc-btn-group">
+                  <button class="submit-q-btn" type="button" style="background: var(--wrong-border); border-color: var(--wrong-border);" onclick="fcMissed(${q.qid})">🔴 Missed It (←)</button>
+                  <button class="submit-q-btn" type="button" style="background: var(--correct-border); border-color: var(--correct-border);" onclick="fcKnew(${q.qid})">🟢 Knew It (→)</button>
+                </div>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        if (carouselMode && activeQuestions.length > 0) buildCarouselControls(container);
+        return;
+      }
+
+      // Standard List / Carousel Rendering
+      const showGrading = !examMode || examGraded;
+
+      renderList.forEach(q => {
+        const displayIndex = carouselMode ? carouselIndex : activeQuestions.indexOf(q);
+        const state = userState.get(q.qid) || { submitted: false, selected: [], score: 0 };
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `qcard-${q.qid}`;
+
+        if (state.submitted && showGrading) {
+          card.classList.add("answered");
+          if (state.score === 1) card.classList.add("is-correct");
+          else card.classList.add("is-wrong");
+        }
+
+        let optionsHTML = "";
+        q.options.forEach((opt, optIndex) => {
+          let extraClass = "";
+          if (state.submitted && showGrading) {
+            if (opt.correct && state.score === 1) extraClass = "user-correct";
+            else if (opt.correct) extraClass = "reveal-correct";
+            else if (state.selected.includes(optIndex)) extraClass = "user-wrong";
+          } else if (state.selected.includes(optIndex)) {
+            extraClass = "selected";
+          }
+
+          optionsHTML += `
+            <button type="button" class="opt-btn ${extraClass}"
+                    ${state.submitted && showGrading ? "disabled" : ""}
+                    onclick="handleOptionClick(${q.qid}, ${optIndex})">
+              <span class="opt-prefix">${letters[optIndex]}.</span>
+              <span>${escapeHTML(opt.text)}</span>
+            </button>
+          `;
+        });
+
+        const secObj = sections.find(s => s.id === q.ch);
+        const secTag = secObj ? secObj.label.split(":")[0] : `Ch ${q.ch}`;
+        const kindBadge = q.kind === "scenario"
+          ? '<span class="q-cat scenario-tag">Scenario</span>'
+          : '<span class="q-cat term-tag">Direct Term</span>';
+        const genBadge = q.generated ? '<span class="q-cat gen-tag">Generated</span>' : "";
+        const flagClass = flaggedQids.has(q.qid) ? "flagged" : "";
+
+        let submitDisabled = "";
+        let buttonText = "Submit Answer";
+        if (examMode && !examGraded) {
+          buttonText = carouselMode ? "Save & Next" : "Saved";
+          if (!carouselMode) submitDisabled = "disabled";
+        } else if (state.submitted) {
+          buttonText = "Submitted";
+          submitDisabled = "disabled";
+        } else {
+          submitDisabled = state.selected.length === 0 ? "disabled" : "";
+        }
+
+        const retrySingleHTML =
+          currentFilter === "flagged" && state.submitted && showGrading
+            ? `<button type="button" class="submit-q-btn" style="margin-left: 8px; background-color: #d97706; border-color: #d97706;" onclick="retryQuestion(${q.qid})">↻ Retry Question</button>`
+            : "";
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">Question ${displayIndex + 1} of ${activeQuestions.length}</span>
+            <div class="q-badges">
+              <span class="q-cat">${escapeHTML(secTag)}</span>
+              ${kindBadge}
+              ${genBadge}
+              <span id="flag-${q.qid}" class="flag-btn ${flagClass}" onclick="toggleFlag(${q.qid}, event)" title="Flag for review">📌</span>
+            </div>
+          </div>
+          <div class="q-text">${escapeHTML(q.text)}</div>
+          <div class="opt-list">${optionsHTML}</div>
+          <div style="display: flex; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="submit-q-btn" id="btn_${q.qid}" ${submitDisabled} onclick="submitAnswer(${q.qid})">${buttonText}</button>
+            ${retrySingleHTML}
+          </div>
+          <div class="feedback-box" id="feedback_${q.qid}"></div>
+        `;
+
+        container.appendChild(card);
+
+        if (state.submitted && showGrading) {
+          showFeedback(q.qid, card.querySelector(".feedback-box"), q, state);
+        }
+      });
+
+      if (carouselMode && activeQuestions.length > 0) buildCarouselControls(container);
+    }
+
+    function buildCarouselControls(container) {
+      const cControls = document.createElement("div");
+      cControls.className = "carousel-controls";
+
+      const prevDisabled = carouselIndex === 0 ? "disabled" : "";
+      const nextDisabled = carouselIndex === activeQuestions.length - 1 ? "disabled" : "";
+
+      cControls.innerHTML = `
+        <button type="button" class="carousel-btn" ${prevDisabled} onclick="prevCarousel()">← Previous</button>
+        <div class="carousel-tracker">${carouselIndex + 1} / ${activeQuestions.length}</div>
+        <button type="button" class="carousel-btn" ${nextDisabled} onclick="nextCarousel()">Next →</button>
+      `;
+      container.appendChild(cControls);
+
+      const hint = document.createElement("div");
+      hint.className = "keyboard-hint";
+      hint.innerHTML = flashcardMode
+        ? "Keyboard Shortcuts: <b>Spacebar</b> to flip • <b>←</b> Missed it / Prev • <b>→</b> Knew it / Next"
+        : "Keyboard Shortcuts: <b>A–D</b> to select • <b>Enter</b> to submit • <b>← / →</b> to navigate";
+      container.appendChild(hint);
+    }
+
+    // -------------------------------------------------------------------------
+    // Answering & Grading Logic (Single-Choice MCQ)
+    // -------------------------------------------------------------------------
+    function handleOptionClick(qid, optIndex) {
+      const q = shuffledQuestions.find(item => item.qid === qid);
+      if (!q) return;
+
+      const existing = userState.get(qid) || { submitted: false, selected: [], score: 0 };
+      if (existing.submitted && (!examMode || examGraded)) return;
+
+      userState.set(qid, { submitted: false, selected: [optIndex], score: 0 });
+      saveState();
+      renderQuestions();
+    }
+
+    function submitAnswer(qid) {
+      if (examMode && !examGraded) {
+        if (carouselMode) nextCarousel();
+        return;
+      }
+
+      const q = shuffledQuestions.find(item => item.qid === qid);
+      const state = userState.get(qid);
+      if (!q || !state || state.selected.length === 0 || state.submitted) return;
+
+      state.submitted = true;
+      state.score = q.options[state.selected[0]]?.correct ? 1 : 0;
+
+      if (state.score < 1) incorrectQids.add(qid);
+      else incorrectQids.delete(qid);
+
+      userState.set(qid, state);
+      saveState();
+      updateIncorrectTabCount();
+      updateScore();
+      renderQuestions();
+    }
+
+    function showFeedback(qid, fbBox, q, state) {
+      if (!fbBox) return;
+
+      const statusClass = state.score === 1 ? "correct" : "incorrect";
+      const titleText = state.score === 1 ? "✓ Correct!" : "✗ Incorrect";
+
+      let confidenceHTML = "";
+      if (!examMode) {
+        confidenceHTML = `
+          <div class="conf-btn-group">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Confidence:</span>
+            <button type="button" class="conf-btn" onclick="rateConfidence(${q.qid}, 'hard')">🟥 Hard</button>
+            <button type="button" class="conf-btn" onclick="rateConfidence(${q.qid}, 'guessed')">🟨 Guessed</button>
+            <button type="button" class="conf-btn" onclick="rateConfidence(${q.qid}, 'knew')">🟩 Knew It</button>
+          </div>
+        `;
+      }
+
+      fbBox.className = `feedback-box ${statusClass}`;
+      fbBox.style.display = "block";
+      fbBox.innerHTML = `
+        <div class="feedback-title">${titleText}</div>
+        <div class="explanation">${escapeHTML(q.explanation)}</div>
+        ${confidenceHTML}
+      `;
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    // -------------------------------------------------------------------------
+    // Carousel & Flashcard Controls
+    // -------------------------------------------------------------------------
+    function prevCarousel() {
+      if (carouselIndex > 0) {
+        carouselIndex--;
+        renderQuestions();
+      }
+    }
+
+    function nextCarousel() {
+      if (carouselIndex < activeQuestions.length - 1) {
+        carouselIndex++;
+        renderQuestions();
+      }
+    }
+
+    function flipCard(qid) {
+      const inner = document.getElementById(`fc-inner-${qid}`);
+      if (inner) inner.classList.add("flipped");
+    }
+
+    function fcMissed(qid) {
+      const state = userState.get(qid) || { submitted: false, selected: [], score: 0 };
+      state.submitted = true;
+      state.score = 0;
+      incorrectQids.add(qid);
+      userState.set(qid, state);
+      saveState();
+      updateIncorrectTabCount();
+      updateScore();
+      nextCarousel();
+    }
+
+    function fcKnew(qid) {
+      const state = userState.get(qid) || { submitted: false, selected: [], score: 0 };
+      state.submitted = true;
+      state.score = 1;
+      incorrectQids.delete(qid);
+      userState.set(qid, state);
+      saveState();
+      updateIncorrectTabCount();
+      updateScore();
+      nextCarousel();
+    }
+
+    // -------------------------------------------------------------------------
+    // Header Mode Toggles
+    // -------------------------------------------------------------------------
+    function toggleTheme(forceDark) {
+      if (forceDark !== undefined) {
+        document.body.classList.toggle("dark-mode", Boolean(forceDark));
+      } else {
+        document.body.classList.toggle("dark-mode");
+      }
+      syncHeaderButtons();
+      saveState();
+    }
+
+    function toggleLayout(forceCarousel) {
+      carouselMode = forceCarousel !== undefined ? Boolean(forceCarousel) : !carouselMode;
+      if (!carouselMode && flashcardMode) {
+        flashcardMode = false;
+      }
+      syncHeaderButtons();
+      renderQuestions();
+      saveState();
+    }
+
+    function toggleFlashcardMode(forceFC) {
+      flashcardMode = forceFC !== undefined ? Boolean(forceFC) : !flashcardMode;
+      if (flashcardMode) {
+        if (examMode) {
+          examMode = false;
+          examGraded = false;
+        }
+        carouselMode = true;
+      }
+      syncHeaderButtons();
+      saveState();
+      updateScore();
+      renderQuestions();
+    }
+
+    function toggleExamMode(forceExam) {
+      examMode = forceExam !== undefined ? Boolean(forceExam) : !examMode;
+      examGraded = false;
+      if (examMode && flashcardMode) {
+        flashcardMode = false;
+      }
+      syncHeaderButtons();
+      saveState();
+      updateIncorrectTabCount();
+      updateScore();
+      renderQuestions();
+    }
+
+    // -------------------------------------------------------------------------
+    // Countdown Timer
+    // -------------------------------------------------------------------------
+    function toggleTimer() {
+      const display = document.getElementById("timerDisplay");
+      const btn = document.getElementById("timerToggleBtn");
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        display.style.display = "none";
+        btn.classList.remove("active");
+      } else {
+        timeLeft = Math.max(1, activeQuestions.length) * 60;
+        display.style.display = "block";
+        btn.classList.add("active");
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          updateTimerDisplay();
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.classList.remove("active");
+            if (examMode && !examGraded) gradeExam();
+            showDialog({
+              title: "Time Is Up!",
+              message: examMode
+                ? "Your countdown timer reached 00:00 and your exam has been graded automatically."
+                : "Your study timer has reached 00:00."
+            });
+          }
+        }, 1000);
+      }
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById("timerDisplay");
+      const m = Math.floor(timeLeft / 60).toString().padStart(2, "0");
+      const s = (timeLeft % 60).toString().padStart(2, "0");
+      display.textContent = `${m}:${s}`;
+      display.style.color = timeLeft < 60 ? "#fca5a5" : "#ffffff";
+    }
+
+    // -------------------------------------------------------------------------
+    // Analytics Modal
+    // -------------------------------------------------------------------------
+    function openAnalytics() {
+      const modal = document.getElementById("analyticsModal");
+      const body = document.getElementById("analyticsBody");
+
+      let html = '<table style="width:100%; text-align:left; border-collapse:collapse; margin-top:6px;">';
+      html += '<tr style="border-bottom:2px solid var(--border-color);"><th style="padding:8px 0;">Chapter</th><th>Accuracy</th><th>Progress</th></tr>';
+
+      let totalCorrect = 0;
+      let totalSub = 0;
+
+      sections.forEach(sec => {
+        const qs = shuffledQuestions.filter(q => q.ch === sec.id);
+        let correct = 0;
+        let submitted = 0;
+        qs.forEach(q => {
+          const st = userState.get(q.qid);
+          if (st && st.submitted) {
+            submitted++;
+            correct += st.score;
+          }
+        });
+        totalSub += submitted;
+        totalCorrect += correct;
+
+        const acc = submitted > 0 ? Math.round((correct / submitted) * 100) : 0;
+        const prog = qs.length > 0 ? Math.round((submitted / qs.length) * 100) : 0;
+        const accColor = submitted === 0 ? "var(--text-muted)" : acc >= 75 ? "var(--correct-text)" : "var(--wrong-text)";
+
+        html += `
+          <tr style="border-bottom:1px solid var(--border-color);">
+            <td style="padding:9px 4px 9px 0; font-weight:600; font-size:0.86rem;">${escapeHTML(sec.label)}</td>
+            <td style="color:${accColor}; font-weight:700; font-size:0.88rem;">${acc}%</td>
+            <td style="font-size:0.86rem;">${prog}% <span style="font-size:0.78rem; color:var(--text-muted);">(${submitted}/${qs.length})</span></td>
+          </tr>
+        `;
+      });
+
+      const overallAcc = totalSub > 0 ? Math.round((totalCorrect / totalSub) * 100) : 0;
+      const overallProg = shuffledQuestions.length > 0 ? Math.round((totalSub / shuffledQuestions.length) * 100) : 0;
+      html += `
+        <tr style="background:rgba(128,128,128,0.08);">
+          <td style="padding:12px 4px; font-weight:800;">OVERALL</td>
+          <td style="font-weight:800;">${overallAcc}%</td>
+          <td style="font-weight:800;">${overallProg}% (${totalSub}/${shuffledQuestions.length})</td>
+        </tr>
+      `;
+      html += "</table>";
+
+      body.innerHTML = html;
+      modal.style.display = "flex";
+    }
+
+    function closeAnalytics() {
+      document.getElementById("analyticsModal").style.display = "none";
+    }
+
+    // -------------------------------------------------------------------------
+    // Custom Quiz Builder Modal
+    // -------------------------------------------------------------------------
+    function openCustomQuiz() {
+      document.getElementById("customQuizModal").style.display = "flex";
+    }
+
+    function closeCustomQuiz() {
+      document.getElementById("customQuizModal").style.display = "none";
+    }
+
+    function generateCustomQuiz() {
+      const count = parseInt(document.getElementById("cqCount").value, 10) || 25;
+      const chs = Array.from(document.querySelectorAll(".cq-ch:checked")).map(cb => cb.value);
+      const style = document.getElementById("cqStyle").value;
+      const status = document.getElementById("cqStatus").value;
+
+      let pool = shuffledQuestions.filter(q => chs.includes(String(q.ch)));
+
+      if (style === "scenario") {
+        pool = pool.filter(q => q.kind === "scenario");
+      } else if (style === "term") {
+        pool = pool.filter(q => q.kind === "term");
+      }
+
+      if (status === "unanswered") {
+        pool = pool.filter(q => {
+          const st = userState.get(q.qid);
+          return !st || !st.submitted;
+        });
+      } else if (status === "incorrect") {
+        pool = pool.filter(q => incorrectQids.has(q.qid));
+      } else if (status === "flagged") {
+        pool = pool.filter(q => flaggedQids.has(q.qid));
+      }
+
+      pool = shuffleArray(pool).slice(0, count);
+
+      if (pool.length === 0) {
+        showDialog({
+          title: "No Matching Questions",
+          message: "No questions match your selected chapters, style, and status filters. Try adjusting your criteria."
+        });
+        return;
+      }
+
+      customQuizQids = pool.map(q => q.qid);
+
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      const customBtn = document.querySelector('[data-filter="custom"]');
+      if (customBtn) customBtn.classList.add("active");
+
+      closeCustomQuiz();
+      setActiveQuestions("custom");
+      updateGeneratorBar();
+      if (!carouselMode) toggleLayout(true);
+      renderQuestions();
+      updateScore();
+    }
+
+    // -------------------------------------------------------------------------
+    // Keyboard Shortcuts & Global Event Listeners
+    // -------------------------------------------------------------------------
+    document.addEventListener("keydown", e => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (activeQuestions.length === 0) return;
+
+      if (flashcardMode && carouselMode) {
+        const q = activeQuestions[carouselIndex];
+        const fcInner = document.getElementById(`fc-inner-${q.qid}`);
+        if (!fcInner) return;
+        const isFlipped = fcInner.classList.contains("flipped");
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (!isFlipped) flipCard(q.qid);
+        } else if (e.code === "ArrowLeft") {
+          if (isFlipped) fcMissed(q.qid);
+          else prevCarousel();
+        } else if (e.code === "ArrowRight") {
+          if (isFlipped) fcKnew(q.qid);
+          else nextCarousel();
+        }
+        return;
+      }
+
+      if (!carouselMode) return;
+
+      const q = activeQuestions[carouselIndex];
+      const state = userState.get(q.qid) || {};
+      const isLocked = state.submitted && (!examMode || examGraded);
+
+      const key = e.key.toLowerCase();
+      const optMap = { a: 0, b: 1, c: 2, d: 3 };
+
+      if (key in optMap && optMap[key] < q.options.length) {
+        if (!isLocked) handleOptionClick(q.qid, optMap[key]);
+      } else if (key === "enter") {
+        if (!isLocked && (!examMode || examGraded)) {
+          submitAnswer(q.qid);
+        } else if (examMode && !examGraded) {
+          nextCarousel();
+        }
+      } else if (key === "arrowleft") {
+        prevCarousel();
+      } else if (key === "arrowright") {
+        nextCarousel();
+      }
+    });
+
+    window.addEventListener("click", event => {
+      if (event.target === document.getElementById("analyticsModal")) closeAnalytics();
+      if (event.target === document.getElementById("customQuizModal")) closeCustomQuiz();
+      if (event.target === document.getElementById("dialogModal")) closeDialog();
+    });
+
+    document.getElementById("navTabs").addEventListener("click", event => {
+      const button = event.target.closest(".filter-btn");
+      if (!button || button.dataset.filter === "custom") return;
+      filterQuestions(button.dataset.filter, button);
+    });
+
+    // Boot
+    init();
+  </script>
+</body>
+</html>
